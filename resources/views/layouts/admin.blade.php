@@ -71,30 +71,25 @@
                         @endif
                     </div>
 
-                    <!-- ==================== APPEARANCE SECTION (COMING IN PHASE 2) ==================== -->
+                        <!-- ==================== APPEARANCE SECTION ==================== -->
                     <div class="pt-2 mt-2 border-t border-gray-200">
                         <p class="px-3 py-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">Appearance</p>
                         
-                        <!-- Menus - Working now -->
-                        @if (auth()->user()?->hasPermission('admin.access'))
-                            <a class="block rounded px-3 py-2 hover:bg-gray-100" href="{{ route('admin.menus.index') }}">
-                                <i class="fas fa-bars w-4 mr-2 text-gray-400"></i> Menus
-                            </a>
-                        @endif
+                        <a class="block rounded px-3 py-2 hover:bg-gray-100" href="{{ route('admin.menus.index') }}">
+                            <i class="fas fa-bars w-4 mr-2 text-gray-400"></i> Menus
+                        </a>
                         
-                        <!-- Headers - Disabled until Phase 2 (WS-1) -->
-                        @if (auth()->user()?->hasPermission('admin.access'))
-                            <a class="block rounded px-3 py-2 opacity-50 cursor-not-allowed bg-gray-50" href="#" onclick="showToast('Headers feature coming in Phase 2 update', 'info'); return false;">
-                                <i class="fas fa-arrow-up w-4 mr-2 text-gray-400"></i> Headers (Soon)
-                            </a>
-                        @endif
+                        <a class="block rounded px-3 py-2 hover:bg-gray-100" href="{{ route('admin.themes.index') }}">
+                            <i class="fas fa-paint-brush w-4 mr-2 text-gray-400"></i> Themes
+                        </a>
                         
-                        <!-- Footers - Disabled until Phase 2 (WS-1) -->
-                        @if (auth()->user()?->hasPermission('admin.access'))
-                            <a class="block rounded px-3 py-2 opacity-50 cursor-not-allowed bg-gray-50" href="#" onclick="showToast('Footers feature coming in Phase 2 update', 'info'); return false;">
-                                <i class="fas fa-arrow-down w-4 mr-2 text-gray-400"></i> Footers (Soon)
-                            </a>
-                        @endif
+                        <a class="block rounded px-3 py-2 hover:bg-gray-100" href="{{ route('admin.headers.index') }}">
+                            <i class="fas fa-arrow-up w-4 mr-2 text-gray-400"></i> Headers
+                        </a>
+                        
+                        <a class="block rounded px-3 py-2 hover:bg-gray-100" href="{{ route('admin.footers.index') }}">
+                            <i class="fas fa-arrow-down w-4 mr-2 text-gray-400"></i> Footers
+                        </a>
                     </div>
 
                     <!-- ==================== SETTINGS SECTION ==================== -->
