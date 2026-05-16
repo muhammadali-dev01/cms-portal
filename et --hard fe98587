@@ -1,0 +1,32 @@
+[33m1394592[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/theme-system[m[33m)[m HEAD@{0}: commit (merge): Merge: Accept Dev 2 changes
+[33mfe98587[m HEAD@{1}: reset: moving to HEAD
+[33mfe98587[m HEAD@{2}: commit: New widgets and Themes
+[33m59ebabc[m[33m ([m[1;31morigin/feature/theme-system[m[33m, [m[1;32mmain[m[33m)[m HEAD@{3}: checkout: moving from main to feature/theme-system
+[33m59ebabc[m[33m ([m[1;31morigin/feature/theme-system[m[33m, [m[1;32mmain[m[33m)[m HEAD@{4}: commit: Theme System + Page Builder Refactoring - WordPress-style theme manager with upload, customize, preview, activate
+[33mb2982ed[m HEAD@{5}: pull origin main: Fast-forward
+[33me4ed976[m HEAD@{6}: reset: moving to HEAD
+[33me4ed976[m HEAD@{7}: pull origin main: Fast-forward
+[33mb4a009d[m HEAD@{8}: commit: [BE+FE] Phase 2 Complete - Headers, Footers, Version History, Backup UI, Liquid Layout, Feature Flags
+[33mbf76e65[m HEAD@{9}: pull origin main: Fast-forward
+[33m3559f1c[m HEAD@{10}: checkout: moving from main to main
+[33m3559f1c[m HEAD@{11}: checkout: moving from main to main
+[33m3559f1c[m HEAD@{12}: checkout: moving from main to main
+[33m3559f1c[m HEAD@{13}: checkout: moving from main to main
+[33m3559f1c[m HEAD@{14}: checkout: moving from main to main
+[33m3559f1c[m HEAD@{15}: checkout: moving from main to main
+[33m3559f1c[m HEAD@{16}: pull origin main: Fast-forward
+[33mb781388[m HEAD@{17}: reset: moving to origin/main
+[33mb781388[m HEAD@{18}: commit (merge): Resolved merge conflicts
+[33mee04f0d[m HEAD@{19}: checkout: moving from main to main
+[33mee04f0d[m HEAD@{20}: rebase (abort): returning to refs/heads/main
+[33mb4934cb[m HEAD@{21}: pull origin main --rebase (start): checkout b4934cb55f4fb0378ecc8f031cf3563c449771b5
+[33mee04f0d[m HEAD@{22}: commit: menu section added
+[33m95c224d[m HEAD@{23}: checkout: moving from main to main
+[33m95c224d[m HEAD@{24}: pull origin main: Merge made by the 'ort' strategy.
+[33m271cfc9[m HEAD@{25}: commit (merge): Resolved merge conflict
+[33ma93f469[m HEAD@{26}: reset: moving to HEAD
+[33ma93f469[m HEAD@{27}: reset: moving to HEAD
+[33ma93f469[m HEAD@{28}: checkout: moving from main to main
+[33ma93f469[m HEAD@{29}: commit (merge): Merge branch 'main' of https://github.com/malikazrab/cms-portal
+[33m5d99501[m HEAD@{30}: commit: Updated create.blade.php and removed .env.example
+[33mb1c2998[m HEAD@{31}: clone: from https://github.com/malikazrab/cms-portal.git
