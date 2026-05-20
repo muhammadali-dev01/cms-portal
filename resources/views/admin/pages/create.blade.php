@@ -134,6 +134,7 @@
 
   {{-- ── Alpine component logic ───────────────────────────────────────── --}}
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
   @include('admin.pages.partials._scripts')
 
 <<<<<<< HEAD
@@ -2872,6 +2873,8 @@ function pageBuilderV5() {
 function initV5() { /* not used directly — x-init on component uses init() */ }
 </script>
 >>>>>>> main
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
 </body>
