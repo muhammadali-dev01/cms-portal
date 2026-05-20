@@ -18,7 +18,7 @@
 |--------------------------------------------------------------------------
 --}}
 <!DOCTYPE html>
-<html lang="en" x-data="pageBuilderV5()" x-init="init()" :class="darkMode ? 'dark' : ''" class="h-full">
+<html lang="en" x-data="pageBuilderV5()" x-init="{{ isset($page) && $page ? 'initEdit()' : 'init()' }}" :class="darkMode ? 'dark' : ''" class="h-full">
 <head>
   <meta charset="UTF-8">
   <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -32,6 +32,8 @@
 
   {{-- ── Vendor scripts & styles ──────────────────────────────────────── --}}
   <script src="https://cdn.tailwindcss.com"></script>
+  @include('admin.pages.partials._register')
+  @include('admin.pages.partials._scripts')
   <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
   <link  rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -84,6 +86,9 @@
     .a11y-warn   { outline: 2px dashed #f59e0b !important; }
     .nested-dropzone        { min-height: 60px; border: 2px dashed #94a3b8; border-radius: 4px; }
     .nested-dropzone.drag-over { background: rgba(14,165,233,0.1); border-color: #0ea5e9; }
+    .builder-dropzone       { min-height: 48px; border: 2px dashed #cbd5e1; border-radius: 6px; display:flex; align-items:center; justify-content:center; color:#94a3b8; font-size:12px; margin:6px 0; }
+    .builder-drop-indicator { height: 8px; margin: 1px 0; border-radius: 999px; }
+    .builder-drop-indicator:hover { background: rgba(14,165,233,0.18); }
     .col-dropzone           { min-height: 80px; flex: 1; border: 1px dashed #cbd5e1; border-radius: 4px; padding: 4px; }
     .canvas-zoom            { transform-origin: top center; }
     .resize-indicator       { position:absolute; bottom:2px; right:2px; width:10px; height:10px; cursor:se-resize; opacity:0; border-bottom:2px solid #0ea5e9; border-right:2px solid #0ea5e9; transition:opacity 0.2s; }
@@ -128,6 +133,7 @@
   </div>
 
   {{-- ── Alpine component logic ───────────────────────────────────────── --}}
+<<<<<<< Updated upstream
   @include('admin.pages.partials._scripts')
 
 <<<<<<< HEAD
@@ -2866,5 +2872,7 @@ function pageBuilderV5() {
 function initV5() { /* not used directly — x-init on component uses init() */ }
 </script>
 >>>>>>> main
+=======
+>>>>>>> Stashed changes
 </body>
 </html>

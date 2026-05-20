@@ -54,7 +54,13 @@ class PageController extends Controller
 
     public function edit(Page $page)
     {
-        return redirect()->route('admin.pages.create', ['edit' => $page->id]);
+        return view('admin.pages.edit', [
+            'page' => $page,
+            'editMode' => true,
+            'headerTemplates' => HeaderTemplate::query()->latest()->get(),
+            'footerTemplates' => FooterTemplate::query()->latest()->get(),
+            'menus' => Menu::with('topLevelItems')->orderBy('name')->get(),
+        ]);
     }
 
     public function store(StorePageRequest $request)

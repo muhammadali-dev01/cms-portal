@@ -37,6 +37,11 @@
       :style="`transform:scale(${canvasZoom/100});transform-origin:top center;${getPageBgStyle()};font-family:${globalStyles.fontFamily}`"
       @dragover.prevent="onCanvasDragOver($event)"
       @drop.prevent="dropOnCanvas($event)"
+      @click="handleCanvasClick($event)"
+      @dragstart="handleCanvasDragStart($event)"
+      @dragover.prevent="handleCanvasDragOver($event)"
+      @drop.prevent="handleCanvasDrop($event)"
+      @dragend="handleCanvasDragEnd($event)"
       @contextmenu.prevent="showCanvasContextMenu($event)">
 
       {{-- ── Empty state ────────────────────────────────────────────── --}}
@@ -51,7 +56,8 @@
       </div>
 
       {{-- ── Sortable widget list ────────────────────────────────────── --}}
-      <div id="sortable-canvas">
+      <div id="sortable-canvas" x-html="renderCanvasList(components, 'root')">
+        <template x-if="false">
         <template x-for="(comp, idx) in components" :key="comp.id">
 
           <div
@@ -122,6 +128,7 @@
           </div>
           {{-- end canvas-widget --}}
 
+        </template>
         </template>
       </div>
       {{-- end sortable-canvas --}}
