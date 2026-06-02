@@ -133,7 +133,17 @@ function __execPanel(fnStr, field, w) {
   }
 }
 
-// ── Main Alpine.js component ────────────────────────────────────────────────
+/**
+ * Register with alpine:init to ensure the component is available 
+ * regardless of when defered scripts load.
+ */
+document.addEventListener('alpine:init', () => {
+  Alpine.data('pageBuilderV5', () => pageBuilderV5());
+});
+
+/**
+ * Main Alpine.js component logic
+ */
 function pageBuilderV5() {
   return {
 
@@ -222,20 +232,27 @@ function pageBuilderV5() {
     init(options = {}) {
       this.darkMode = localStorage.getItem('builder_dark') === 'true';
       this.snapGrid = localStorage.getItem('builder_snap') === 'true';
-      if (options.loadLocal !== false && !__WB_INITIAL_PAGE) {
+      
+      // Load initial data
+      if (__WB_INITIAL_PAGE) {
+        this.initEdit(__WB_INITIAL_PAGE.content);
+      } else if (options.loadLocal !== false) {
         this.loadFromStorage();
       }
+
       this.loadTemplates();
       this.loadRevisions();
       this.loadVersions();
+      
+      // Setup Auto-save to LocalStorage as a fallback
       setInterval(() => this.autoSave(), 30000);
       setInterval(() => this.saveRevision('Auto-snapshot'), 300000);
+
       this.$watch('snapGrid', v => localStorage.setItem('builder_snap', v));
       this.$nextTick(() => this.initSortable());
     },
 
     initEdit(savedData = null) {
-      this.init({ loadLocal: false });
       const page = __WB_INITIAL_PAGE || {};
       this.pageId = page.id || this.pageId;
       this.pageSlug = page.slug || this.pageSlug;
@@ -260,9 +277,51 @@ function pageBuilderV5() {
       if (typeof data === 'string') {
         try { data = JSON.parse(data); } catch(e) { return {}; }
       }
-      if (Array.isArray(data)) return { components: data };
-      if (Array.isArray(data.components)) return data;
+      if (Array.isArray(data)) return { components: this.normalizeComponentTypes(data) };
+      if (Array.isArray(data.components)) {
+        data.components = this.normalizeComponentTypes(data.components);
+        return data;
+      }
       return {};
+    },
+
+    normalizeWidgetType(type) {
+      const raw = String(type || '').trim();
+      if (__WB_RENDERS[raw] || __WB_DEFAULTS[raw] || __WB_ICONS[raw]) return raw;
+
+      const lower = raw.toLowerCase();
+      for (const known of Object.keys(__WB_RENDERS)) {
+        if (lower === known || lower.includes(`unknown widget: ${known}`)) return known;
+      }
+
+      const firstToken = lower.split(/\s+/)[0];
+      if (__WB_RENDERS[firstToken] || __WB_DEFAULTS[firstToken] || __WB_ICONS[firstToken]) return firstToken;
+
+      return raw;
+    },
+
+    normalizeComponentTypes(list) {
+      return (list || []).map(comp => {
+        if (!comp || typeof comp !== 'object') return comp;
+
+        comp.type = this.normalizeWidgetType(comp.type);
+        comp.settings = {
+          ...this.getDefaultSettings(comp.type),
+          ...(comp.settings && typeof comp.settings === 'object' ? comp.settings : {}),
+        };
+
+        if (Array.isArray(comp.children)) {
+          comp.children = this.normalizeComponentTypes(comp.children);
+        }
+        if (Array.isArray(comp.settings.columns)) {
+          comp.settings.columns = comp.settings.columns.map(col => this.normalizeComponentTypes(col));
+        }
+        if (Array.isArray(comp.settings.cells)) {
+          comp.settings.cells = comp.settings.cells.map(cell => Array.isArray(cell) ? this.normalizeComponentTypes(cell) : cell);
+        }
+
+        return comp;
+      });
     },
 
     initSortable() {
@@ -305,15 +364,16 @@ function pageBuilderV5() {
     },
 
     renderCanvasWidget(comp, listPath, index) {
+      comp.type = this.normalizeWidgetType(comp.type);
       const selected = this.selectedId === comp.id && !this.livePreview ? ' widget-selected' : '';
       const toolbar = this.livePreview ? '' : `
-        <div class="widget-toolbar absolute -top-8 right-0 z-20 flex items-center gap-1 bg-brand-500 text-white rounded-t-lg px-2 py-1 text-xs">
-          <span class="drag-handle cursor-grab text-white/70" title="Drag to reorder"><i class="fas fa-grip-lines"></i></span>
-          <span class="mr-1 opacity-70 font-mono">${comp.type}</span>
-          <button data-action="move-up" data-widget-id="${comp.id}" title="Move Up" class="hover:bg-brand-600 px-1 py-0.5 rounded"><i class="fas fa-arrow-up"></i></button>
-          <button data-action="move-down" data-widget-id="${comp.id}" title="Move Down" class="hover:bg-brand-600 px-1 py-0.5 rounded"><i class="fas fa-arrow-down"></i></button>
-          <button data-action="duplicate" data-widget-id="${comp.id}" title="Duplicate" class="hover:bg-brand-600 px-1 py-0.5 rounded"><i class="fas fa-copy"></i></button>
-          <button data-action="delete" data-widget-id="${comp.id}" title="Delete" class="hover:bg-red-500 px-1 py-0.5 rounded"><i class="fas fa-trash"></i></button>
+        <div class="widget-toolbar text-white text-xs">
+          <span class="drag-handle cursor-grab text-white/70 flex-none" title="Drag to reorder"><i class="fas fa-grip-lines"></i></span>
+          <span class="widget-toolbar-label mr-1 opacity-80 font-mono" title="${comp.type}">${comp.type}</span>
+          <button data-action="move-up" data-widget-id="${comp.id}" title="Move Up" class="hover:bg-brand-600"><i class="fas fa-arrow-up"></i></button>
+          <button data-action="move-down" data-widget-id="${comp.id}" title="Move Down" class="hover:bg-brand-600"><i class="fas fa-arrow-down"></i></button>
+          <button data-action="duplicate" data-widget-id="${comp.id}" title="Duplicate" class="hover:bg-brand-600"><i class="fas fa-copy"></i></button>
+          <button data-action="delete" data-widget-id="${comp.id}" title="Delete" class="hover:bg-red-500"><i class="fas fa-trash"></i></button>
         </div>`;
 
       return `<div class="canvas-widget relative${selected}" draggable="${!this.livePreview}" data-widget-id="${comp.id}" data-list-path="${listPath}" data-index="${index}">
@@ -326,6 +386,7 @@ function pageBuilderV5() {
     },
 
     renderWidget(comp) {
+      comp.type = this.normalizeWidgetType(comp.type);
       const s = comp.settings;
 
       // ── Build wrapStyle ───────────────────────────────────────────────────
@@ -439,6 +500,7 @@ function pageBuilderV5() {
     renderSettingsPanel(w = null) {
       w = w || this.selectedWidget();
       if (!w) return '';
+      w.type = this.normalizeWidgetType(w.type);
 
       // ── field() helper — generates form inputs ────────────────────────────
       const field = (label, key, type, opts = '') => {
@@ -588,7 +650,7 @@ function pageBuilderV5() {
       const panelFnStr = __WB_PANELS[w.type];
       const contentHtml = panelFnStr
         ? __execPanel(panelFnStr, field, w)
-        : `<p class="text-xs text-gray-400 text-center py-4 italic">No content settings for "${w.type}"</p>`;
+        : `<div class="p-8 text-center text-gray-400"><i class="fas fa-cog fa-2x mb-2 opacity-20"></i><p class="text-xs italic">No settings for "${w.type}"</p></div>`;
 
       return contentHtml;
     },
@@ -645,6 +707,7 @@ function pageBuilderV5() {
     // WIDGET ICON HELPER  ← loaded from __WB_ICONS
     // =========================================================================
     getWidgetIcon(type) {
+      type = this.normalizeWidgetType(type);
       return __WB_ICONS[type] || 'fa-puzzle-piece';
     },
 
@@ -920,14 +983,14 @@ function pageBuilderV5() {
     undo() {
       if (!this.undoStack.length) return;
       this.redoStack.push(JSON.stringify(this.components));
-      this.components = JSON.parse(this.undoStack.pop());
+      this.components = this.normalizeComponentTypes(JSON.parse(this.undoStack.pop()));
       this.markDirty();
     },
 
     redo() {
       if (!this.redoStack.length) return;
       this.undoStack.push(JSON.stringify(this.components));
-      this.components = JSON.parse(this.redoStack.pop());
+      this.components = this.normalizeComponentTypes(JSON.parse(this.redoStack.pop()));
       this.markDirty();
     },
 
@@ -1019,7 +1082,7 @@ function pageBuilderV5() {
     loadTemplate(i) {
       this.pushHistory();
       const tpl = this.templates[i];
-      this.components = JSON.parse(JSON.stringify(tpl.components));
+      this.components = this.normalizeComponentTypes(JSON.parse(JSON.stringify(tpl.components)));
       this.globalStyles = { ...this.globalStyles, ...tpl.globalStyles };
       this.showTemplatesModal = false; this.markDirty();
       this.showToast('Template loaded!', 'success');
@@ -1041,7 +1104,7 @@ function pageBuilderV5() {
 
     restoreRevision(i) {
       this.pushHistory();
-      this.components = JSON.parse(JSON.stringify(this.revisions[i].components));
+      this.components = this.normalizeComponentTypes(JSON.parse(JSON.stringify(this.revisions[i].components)));
       this.showRevisionsModal = false; this.markDirty();
       this.showToast('Revision restored!', 'success');
     },
@@ -1103,7 +1166,6 @@ function pageBuilderV5() {
 
     loadFromStorage() {
       try {
-<<<<<<< Updated upstream
         // Skip localStorage for header create mode to avoid stale page builder state
         if (typeof _HEADER_CREATE_MODE !== 'undefined' && _HEADER_CREATE_MODE) {
           return;
@@ -1111,18 +1173,10 @@ function pageBuilderV5() {
         const raw = localStorage.getItem('cms_page_data');
         if (raw) {
           const data = JSON.parse(raw);
-          this.components   = data.components   || [];
+          this.components   = this.normalizeComponentTypes(data.components || []);
           if (data.globalStyles) this.globalStyles = { ...this.globalStyles, ...data.globalStyles };
           if (data.seoData)      this.seoData      = { ...this.seoData,      ...data.seoData };
         }
-=======
-        const c = localStorage.getItem('cms_components');
-        const g = localStorage.getItem('cms_globalStyles');
-        const s = localStorage.getItem('cms_seo');
-        if (c) this.components   = JSON.parse(c);
-        if (g) this.globalStyles = { ...this.globalStyles, ...JSON.parse(g) };
-        if (s) this.seoData      = { ...this.seoData, ...JSON.parse(s) };
->>>>>>> Stashed changes
       } catch(e) {}
     },
 
@@ -1155,7 +1209,7 @@ function pageBuilderV5() {
         try {
           const data = JSON.parse(ev.target.result);
           this.pushHistory();
-          if (data.components) this.components = data.components;
+          if (data.components) this.components = this.normalizeComponentTypes(data.components);
           if (data.globalStyles) this.globalStyles = { ...this.globalStyles, ...data.globalStyles };
           this.markDirty();
           this.showToast('Imported!', 'success');
@@ -1244,7 +1298,7 @@ function pageBuilderV5() {
 
     loadVersion(i) {
       this.pushHistory();
-      this.components = JSON.parse(JSON.stringify(this.pageVersions[i].components));
+      this.components = this.normalizeComponentTypes(JSON.parse(JSON.stringify(this.pageVersions[i].components)));
       this.globalStyles = { ...this.globalStyles, ...this.pageVersions[i].globalStyles };
       this.showVersionsModal = false; this.markDirty();
       this.showToast('Version loaded!', 'success');

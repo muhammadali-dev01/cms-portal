@@ -84,7 +84,7 @@
                 draggable="true"
                 @dragstart="startDragFromLibrary($event, widget.type)"
                 @click="addWidgetToCanvas(widget.type)">
-                <i class="fas text-brand-500 text-sm" :class="widget.icon"></i>
+                <i class="fas text-brand-500 text-lg" :class="widget.icon"></i>
                 <span class="text-[10px] text-gray-600 dark:text-gray-400 leading-tight" x-text="widget.label"></span>
               </div>
             </template>

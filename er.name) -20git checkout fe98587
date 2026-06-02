@@ -1,0 +1,20 @@
+[33m2755c66[m[33m ([m[1;32mfeature/theme-system[m[33m)[m Complete widget system and theme integration
+[33m5540e15[m Complete merge
+[33m2b8bb15[m Resolved merge conflicts
+[33mcba3455[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m, [m[1;32mmain[m[33m, [m[1;32mbackup/current-state[m[33m)[m Bugs Fixed
+[33m7b2c9d0[m Merge: Keep our widget/themes changes
+[33mbe92778[m[33m ([m[1;35mrefs/stash[m[33m)[m WIP on feature/theme-system: fe98587 New widgets and Themes
+[33m8766c2f[m index on feature/theme-system: fe98587 New widgets and Themes
+[33mc5f66c9[m new header UI
+[33m75cccd4[m new header footer and many bugs fixes
+[33mfe98587[m New widgets and Themes
+[33m59ebabc[m[33m ([m[1;36mHEAD[m[33m, [m[1;31morigin/feature/theme-system[m[33m)[m Theme System + Page Builder Refactoring - WordPress-style theme manager with upload, customize, preview, activate
+[33mb2982ed[m WS-3 Bug Fixes
+[33me4ed976[m testing
+[33mb4a009d[m [BE+FE] Phase 2 Complete - Headers, Footers, Version History, Backup UI, Liquid Layout, Feature Flags
+[33mbf76e65[m active sessions and backup and restore sectiom added to Admin Panel and User Panel
+[33m3559f1c[m Errors fixes
+[33mecb6398[m Resolve merge conflicts in Menu and MenuItem models
+[33mb781388[m Resolved merge conflicts
+[33mee04f0d[m menu section added
+[33mb4934cb[m Errors fixed
