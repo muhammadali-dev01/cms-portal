@@ -33,7 +33,7 @@
           <div class="w-20 h-20 rounded-full bg-gray-100 dark:bg-gray-800 flex items-center justify-center mb-4">
             <i class="fas fa-layer-group text-4xl text-gray-300"></i>
           </div>
-          <p class="text-gray-400 font-medium mb-1">Drop widgets here to start building</p>
+          
           <p class="text-gray-300 text-sm">Or click any widget in the left panel</p>
         </div>
 

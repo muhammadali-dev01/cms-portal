@@ -1,3 +1,4 @@
+window._HEADER_CREATE_MODE = false;
 {{--
 |--------------------------------------------------------------------------
 | Partial: _scripts.blade.php  (REFACTORED — Slim Core)
@@ -154,7 +155,7 @@ function pageBuilderV5() {
     selectedId: null,
     builderMode: 'page',
     headerName: 'New Header',
-    darkMode: false,
+    darkMode: localStorage.getItem('builder_dark') === 'true',
     previewMode: 'desktop',
     livePreview: false,
     canvasZoom: 100,
@@ -167,6 +168,7 @@ function pageBuilderV5() {
     clipboard: null,
     snapGrid: false,
     isMobile: false,
+    featuresText: '',
 
     // Modals
     showMediaLibrary: false,
@@ -221,7 +223,64 @@ function pageBuilderV5() {
       { key:'Ctrl+D', desc:'Duplicate Widget' },{ key:'Ctrl+P', desc:'Toggle Preview' },
       { key:'?',      desc:'Show Shortcuts' },
     ],
+    
+    addWidgetToGridCell(gridId, columnIndex, widgetType) {
+    const grid = this.findWidget(gridId, this.components);
+    if (!grid) return;
+    
+    grid.settings.cells = grid.settings.cells || [];
+    grid.settings.cells[columnIndex] = grid.settings.cells[columnIndex] || [];
+    
+    const newWidget = this.createWidget(widgetType);
+    grid.settings.cells[columnIndex].push(newWidget);
+    this.pushHistory();
+    this.markDirty();
+    this.showToast(`Added ${widgetType} to column ${columnIndex + 1}`, 'success');
+},
 
+addGridColumn(gridId) {
+    const grid = this.findWidget(gridId, this.components);
+    if (!grid) return;
+    
+    const newColumns = (grid.settings.columns || 2) + 1;
+    if (newColumns > 6) {
+        this.showToast('Maximum 6 columns allowed', 'warning');
+        return;
+    }
+    
+    grid.settings.columns = newColumns;
+    grid.settings.cells = grid.settings.cells || [];
+    grid.settings.cells.push([]);
+    
+    // Update column widths
+    const currentWidths = (grid.settings.columnWidths || "1fr,1fr").split(",");
+    currentWidths.push("1fr");
+    grid.settings.columnWidths = currentWidths.join(",");
+    
+    // Update responsive defaults
+    if (grid.settings.desktopCols < newColumns) grid.settings.desktopCols = newColumns;
+    
+    this.pushHistory();
+    this.markDirty();
+    this.showToast('Column added', 'success');
+},
+
+removeGridColumn(gridId) {
+    const grid = this.findWidget(gridId, this.components);
+    if (!grid || grid.settings.columns <= 1) return;
+    
+    grid.settings.columns--;
+    grid.settings.cells.pop();
+    
+    // Update column widths
+    const currentWidths = (grid.settings.columnWidths || "1fr,1fr").split(",");
+    currentWidths.pop();
+    grid.settings.columnWidths = currentWidths.join(",");
+    
+    this.pushHistory();
+    this.markDirty();
+    this.showToast('Column removed', 'success');
+   },
     // ── Loaded from PHP widget files ─────────────────────────────────────────
     widgetCategories: __WB_CATEGORIES,
     widgetLayouts: __WB_LAYOUTS,
@@ -1244,11 +1303,26 @@ function pageBuilderV5() {
     },
 
     // =========================================================================
-    // DARK MODE
+   // DARK MODE
     // =========================================================================
-    toggleDarkMode() { this.darkMode = !this.darkMode; localStorage.setItem('builder_dark', this.darkMode); },
-
-    // =========================================================================
+    initDarkMode() {
+        if (this.darkMode) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    },
+    toggleDarkMode() { 
+        this.darkMode = !this.darkMode; 
+        localStorage.setItem('builder_dark', this.darkMode);
+        
+        if (this.darkMode) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    },
+        // =========================================================================
     // CANVAS STYLES
     // =========================================================================
     canvasContainerStyle() {
