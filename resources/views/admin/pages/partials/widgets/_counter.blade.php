@@ -1,30 +1,33 @@
 {{--
 | Widget: Counter | Type: counter | Category: Content | Icon: fa-sort-numeric-up
+|
+| This widget is COMPLETELY MODULAR:
+| - Each configuration is in a separate file in the /config folder
+| - Easy to customize individual parts without touching others
+| - Change ONLY the file you need to modify
+|
+| Modular widget — edit files in widgets/counter/config/
+|   registration.php  — panel listing
+|   defaults.php      — default settings
+|   render.php        — canvas HTML
+|   panel.php         — sidebar controls
+|   icon.php          — picker icon
+|   layouts.php       — child layout rules (layout widgets only)
+|   scripts.blade.php — loads counter.js
+|
+| JavaScript: resources/js/page-builder/widgets/counter.js
 --}}
-@php $widgetCategories['Content'][] = ['type'=>'counter','label'=>'Counter','icon'=>'fa-sort-numeric-up']; @endphp
-@php
-$widgetDefaults['counter'] = function($base) {
-    return array_merge($base,['start'=>0,'end'=>100,'prefix'=>'','suffix'=>'+','label'=>'Happy Clients','color'=>'#0ea5e9','fontSize'=>48]);
-};
-@endphp
-@php
-$widgetRenders['counter'] = <<<'JSFN'
-(comp, id, cls, wrapStyle, s, self) => {
-  return `<div ${id} class="text-center ${cls}" style="${wrapStyle}"><div style="font-size:${s.fontSize||48}px;font-weight:900;color:${s.color||'#0ea5e9'};">${s.prefix||''}${s.end||100}${s.suffix||'+'}</div><p style="margin:4px 0 0;color:#64748b;">${s.label||'Counter'}</p></div>`;
-}
-JSFN;
-@endphp
-@php
-$widgetPanels['counter'] = <<<'JSFN'
-(field, w) => `
-${field('End Number','end','number','min=0')}
-${field('Prefix','prefix','text','e.g. $')}
-${field('Suffix','suffix','text','e.g. +')}
-${field('Label','label','text','Happy Clients')}
-${field('Color','color','color')}
-${field('Font Size','fontSize','range','20,80,2')}
-`
-JSFN;
-@endphp
-@php $widgetIcons['counter'] = 'fa-sort-numeric-up'; @endphp
 
+@php
+$widgetPath = resource_path('views/admin/pages/partials/widgets/counter/config');
+include $widgetPath . '/registration.php';
+include $widgetPath . '/defaults.php';
+include $widgetPath . '/render.php';
+include $widgetPath . '/panel.php';
+include $widgetPath . '/icon.php';
+if (file_exists($widgetPath . '/layouts.php')) {
+    include $widgetPath . '/layouts.php';
+}
+@endphp
+
+@include('admin.pages.partials.widgets.counter.config.scripts')

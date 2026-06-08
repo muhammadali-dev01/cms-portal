@@ -1,28 +1,28 @@
 {{--
 | Widget: Post Meta | Type: post-meta | Category: Dynamic | Icon: fa-info
+|
+| Modular widget — edit files in widgets/post-meta/config/
+|   registration.php  — panel listing
+|   defaults.php      — default settings
+|   render.php        — canvas HTML
+|   panel.php         — sidebar controls
+|   icon.php          — picker icon
+|   layouts.php       — child layout rules (layout widgets only)
+|   scripts.blade.php — loads post-meta.js
+|
+| JavaScript: resources/js/page-builder/widgets/post-meta.js
 --}}
-@php $widgetCategories['Dynamic'][] = ['type'=>'post-meta','label'=>'Post Meta','icon'=>'fa-info']; @endphp
-@php
-$widgetDefaults['post-meta'] = function($base) {
-    return array_merge($base,['author'=>true,'date'=>true,'category'=>true,'comments'=>true]);
-};
-@endphp
-@php
-$widgetRenders['post-meta'] = <<<'JSFN'
-(comp, id, cls, wrapStyle, s, self) => {
-  return `<div ${id} class="flex flex-wrap gap-4 ${cls}" style="${wrapStyle};font-size:14px;color:#64748b;">${s.author?'<span><i class="fas fa-user" style="margin-right:4px;"></i> John Smith</span>':''}${s.date?'<span><i class="fas fa-calendar" style="margin-right:4px;"></i> May 1, 2026</span>':''}${s.category?'<span><i class="fas fa-folder" style="margin-right:4px;"></i> Technology</span>':''}${s.comments?'<span><i class="fas fa-comment" style="margin-right:4px;"></i> 12 Comments</span>':''}</div>`;
-}
-JSFN;
-@endphp
-@php
-$widgetPanels['post-meta'] = <<<'JSFN'
-(field, w) => `
-${field('Show Author','author','checkbox')}
-${field('Show Date','date','checkbox')}
-${field('Show Category','category','checkbox')}
-${field('Show Comments','comments','checkbox')}
-`
-JSFN;
-@endphp
-@php $widgetIcons['post-meta'] = 'fa-info'; @endphp
 
+@php
+$widgetPath = resource_path('views/admin/pages/partials/widgets/post-meta/config');
+include $widgetPath . '/registration.php';
+include $widgetPath . '/defaults.php';
+include $widgetPath . '/render.php';
+include $widgetPath . '/panel.php';
+include $widgetPath . '/icon.php';
+if (file_exists($widgetPath . '/layouts.php')) {
+    include $widgetPath . '/layouts.php';
+}
+@endphp
+
+@include('admin.pages.partials.widgets.post-meta.config.scripts')

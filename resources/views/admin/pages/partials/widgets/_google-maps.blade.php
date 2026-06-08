@@ -1,26 +1,28 @@
 {{--
 | Widget: Google Maps | Type: google-maps | Category: Media | Icon: fa-map-marker-alt
+|
+| Modular widget — edit files in widgets/google-maps/config/
+|   registration.php  — panel listing
+|   defaults.php      — default settings
+|   render.php        — canvas HTML
+|   panel.php         — sidebar controls
+|   icon.php          — picker icon
+|   layouts.php       — child layout rules (layout widgets only)
+|   scripts.blade.php — loads google-maps.js
+|
+| JavaScript: resources/js/page-builder/widgets/google-maps.js
 --}}
-@php $widgetCategories['Media'][] = ['type'=>'google-maps','label'=>'Google Maps','icon'=>'fa-map-marker-alt']; @endphp
-@php
-$widgetDefaults['google-maps'] = function($base) {
-    return array_merge($base,['address'=>'New York, NY','height'=>400,'borderRadius'=>8]);
-};
-@endphp
-@php
-$widgetRenders['google-maps'] = <<<'JSFN'
-(comp, id, cls, wrapStyle, s, self) => {
-  return `<div ${id} class="${cls}" style="${wrapStyle};border-radius:${s.borderRadius||8}px;overflow:hidden;"><iframe width="100%" height="${s.height||400}" frameborder="0" style="border:0;display:block;" src="https://maps.google.com/maps?q=${encodeURIComponent(s.address||'New York')}&output=embed&hl=en" allowfullscreen></iframe></div>`;
-}
-JSFN;
-@endphp
-@php
-$widgetPanels['google-maps'] = <<<'JSFN'
-(field, w) => `
-${field('Address','address','text','New York, NY')}
-${field('Height (px)','height','range','200,600,20')}
-`
-JSFN;
-@endphp
-@php $widgetIcons['google-maps'] = 'fa-map-marker-alt'; @endphp
 
+@php
+$widgetPath = resource_path('views/admin/pages/partials/widgets/google-maps/config');
+include $widgetPath . '/registration.php';
+include $widgetPath . '/defaults.php';
+include $widgetPath . '/render.php';
+include $widgetPath . '/panel.php';
+include $widgetPath . '/icon.php';
+if (file_exists($widgetPath . '/layouts.php')) {
+    include $widgetPath . '/layouts.php';
+}
+@endphp
+
+@include('admin.pages.partials.widgets.google-maps.config.scripts')

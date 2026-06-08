@@ -1,27 +1,28 @@
 {{--
 | Widget: Search Form | Type: search-form | Category: Forms | Icon: fa-search
+|
+| Modular widget — edit files in widgets/search-form/config/
+|   registration.php  — panel listing
+|   defaults.php      — default settings
+|   render.php        — canvas HTML
+|   panel.php         — sidebar controls
+|   icon.php          — picker icon
+|   layouts.php       — child layout rules (layout widgets only)
+|   scripts.blade.php — loads search-form.js
+|
+| JavaScript: resources/js/page-builder/widgets/search-form.js
 --}}
-@php $widgetCategories['Forms'][] = ['type'=>'search-form','label'=>'Search Form','icon'=>'fa-search']; @endphp
-@php
-$widgetDefaults['search-form'] = function($base) {
-    return array_merge($base,['placeholder'=>'Search...','buttonText'=>'Search','buttonBg'=>'#0ea5e9']);
-};
-@endphp
-@php
-$widgetRenders['search-form'] = <<<'JSFN'
-(comp, id, cls, wrapStyle, s, self) => {
-  return `<div ${id} class="${cls}" style="${wrapStyle};display:flex;max-width:480px;border-radius:8px;overflow:hidden;border:1px solid #e2e8f0;"><input type="text" placeholder="${s.placeholder||'Search...'}" style="flex:1;padding:12px 16px;border:none;font-size:14px;outline:none;"><button style="padding:12px 20px;background:${s.buttonBg||'#0ea5e9'};color:#fff;border:none;font-size:14px;font-weight:600;cursor:pointer;">${s.buttonText||'Search'}</button></div>`;
-}
-JSFN;
-@endphp
-@php
-$widgetPanels['search-form'] = <<<'JSFN'
-(field, w) => `
-${field('Placeholder','placeholder','text','Search...')}
-${field('Button Text','buttonText','text','Search')}
-${field('Button Color','buttonBg','color')}
-`
-JSFN;
-@endphp
-@php $widgetIcons['search-form'] = 'fa-search'; @endphp
 
+@php
+$widgetPath = resource_path('views/admin/pages/partials/widgets/search-form/config');
+include $widgetPath . '/registration.php';
+include $widgetPath . '/defaults.php';
+include $widgetPath . '/render.php';
+include $widgetPath . '/panel.php';
+include $widgetPath . '/icon.php';
+if (file_exists($widgetPath . '/layouts.php')) {
+    include $widgetPath . '/layouts.php';
+}
+@endphp
+
+@include('admin.pages.partials.widgets.search-form.config.scripts')

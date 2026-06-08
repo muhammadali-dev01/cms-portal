@@ -1,31 +1,29 @@
 {{--
 | Widget: Divider | Type: divider | Category: Layout | Icon: fa-minus
 | PLUG & PLAY — add to _register.blade.php and it just works.
+|
+| Modular widget — edit files in widgets/divider/config/
+|   registration.php  — panel listing
+|   defaults.php      — default settings
+|   render.php        — canvas HTML
+|   panel.php         — sidebar controls
+|   icon.php          — picker icon
+|   layouts.php       — child layout rules (layout widgets only)
+|   scripts.blade.php — loads divider.js
+|
+| JavaScript: resources/js/page-builder/widgets/divider.js
 --}}
-@php $widgetCategories['Layout'][] = ['type'=>'divider','label'=>'Divider','icon'=>'fa-minus']; @endphp
-@php
-$widgetDefaults['divider'] = function($base) {
-    return array_merge($base,['style'=>'solid','color'=>'#e2e8f0','width'=>100,'thickness'=>1,'alignment'=>'center']);
-};
-@endphp
-@php
-$widgetRenders['divider'] = <<<'JSFN'
-(comp, id, cls, wrapStyle, s, self) => {
-  const jus=s.alignment==='center'?'center':s.alignment==='right'?'flex-end':'flex-start';
-  return `<div ${id} class="flex ${cls}" style="${wrapStyle};justify-content:${jus};"><hr style="border:none;border-top:${s.thickness||1}px ${s.style||'solid'} ${s.color||'#e2e8f0'};width:${s.width||100}%;margin:0;"></div>`;
-}
-JSFN;
-@endphp
-@php
-$widgetPanels['divider'] = <<<'JSFN'
-(field, w) => `
-${field('Style','style','select','<option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option>')}
-${field('Color','color','color')}
-${field('Width (%)','width','range','10,100,5')}
-${field('Thickness','thickness','range','1,10,1')}
-${field('Alignment','alignment','select','<option value="left">Left</option><option value="center">Center</option><option value="right">Right</option>')}
-`
-JSFN;
-@endphp
-@php $widgetIcons['divider'] = 'fa-minus'; @endphp
 
+@php
+$widgetPath = resource_path('views/admin/pages/partials/widgets/divider/config');
+include $widgetPath . '/registration.php';
+include $widgetPath . '/defaults.php';
+include $widgetPath . '/render.php';
+include $widgetPath . '/panel.php';
+include $widgetPath . '/icon.php';
+if (file_exists($widgetPath . '/layouts.php')) {
+    include $widgetPath . '/layouts.php';
+}
+@endphp
+
+@include('admin.pages.partials.widgets.divider.config.scripts')

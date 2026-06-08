@@ -1,26 +1,29 @@
 {{--
 | Widget: Spacer | Type: spacer | Category: Layout | Icon: fa-arrows-alt-v
 | PLUG & PLAY — add to _register.blade.php and it just works.
+|
+| Modular widget — edit files in widgets/spacer/config/
+|   registration.php  — panel listing
+|   defaults.php      — default settings
+|   render.php        — canvas HTML
+|   panel.php         — sidebar controls
+|   icon.php          — picker icon
+|   layouts.php       — child layout rules (layout widgets only)
+|   scripts.blade.php — loads spacer.js
+|
+| JavaScript: resources/js/page-builder/widgets/spacer.js
 --}}
-@php $widgetCategories['Layout'][] = ['type'=>'spacer','label'=>'Spacer','icon'=>'fa-arrows-alt-v']; @endphp
-@php
-$widgetDefaults['spacer'] = function($base) {
-    return array_merge($base,['height'=>40]);
-};
-@endphp
-@php
-$widgetRenders['spacer'] = <<<'JSFN'
-(comp, id, cls, wrapStyle, s, self) => {
-  return `<div ${id} class="${cls}" style="${wrapStyle};height:${s.height||40}px;"></div>`;
-}
-JSFN;
-@endphp
-@php
-$widgetPanels['spacer'] = <<<'JSFN'
-(field, w) => `
-${field('Height (px)','height','range','0,300,4')}
-`
-JSFN;
-@endphp
-@php $widgetIcons['spacer'] = 'fa-arrows-alt-v'; @endphp
 
+@php
+$widgetPath = resource_path('views/admin/pages/partials/widgets/spacer/config');
+include $widgetPath . '/registration.php';
+include $widgetPath . '/defaults.php';
+include $widgetPath . '/render.php';
+include $widgetPath . '/panel.php';
+include $widgetPath . '/icon.php';
+if (file_exists($widgetPath . '/layouts.php')) {
+    include $widgetPath . '/layouts.php';
+}
+@endphp
+
+@include('admin.pages.partials.widgets.spacer.config.scripts')

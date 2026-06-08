@@ -40,7 +40,8 @@
     const _HEADER_CREATE_MODE = !initialHeader; // true if creating new header
   </script>
 
-  {{-- Page builder core scripts (renders widgets, panels, save/load, etc.) --}}
+  {{-- Register all widgets, then load page builder scripts --}}
+  @include('admin.pages.partials._register')
   @include('admin.pages.partials._scripts')
 
 

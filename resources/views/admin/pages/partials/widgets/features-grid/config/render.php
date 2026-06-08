@@ -1,0 +1,6 @@
+<?php
+$widgetRenders['features-grid'] = <<<'JSFN'
+(comp, id, cls, wrapStyle, s, self) => {
+  return `<section ${id} class="${cls}" style="${wrapStyle};background:${s.bgColor||'#fff'};padding:${s.pt||80}px 40px ${s.pb||80}px;"><div style="max-width:1140px;margin:0 auto;"><div style="text-align:center;margin-bottom:56px;"><h2 style="font-size:clamp(28px,4vw,44px);font-weight:900;color:#0f172a;margin:0 0 12px;">${s.headline||'Features'}</h2><p style="font-size:17px;color:#64748b;">${s.subtext||''}</p></div><div style="display:grid;grid-template-columns:repeat(${s.columns||3},1fr);gap:28px;">${(s.items||[]).map(item=>`<div style="padding:28px;border:1px solid #f1f5f9;border-radius:16px;border-top:4px solid ${item.color||'#0ea5e9'};transition:box-shadow 0.2s;" onmouseover="this.style.boxShadow='0 8px 32px rgba(0,0,0,0.09)'" onmouseout="this.style.boxShadow='none'"><div style="width:52px;height:52px;background:${item.color||'#0ea5e9'}18;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;"><i class="fas ${item.icon||'fa-star'}" style="font-size:22px;color:${item.color||'#0ea5e9'};"></i></div><h3 style="font-size:17px;font-weight:700;color:#0f172a;margin:0 0 8px;">${item.title}</h3><p style="font-size:14px;color:#64748b;margin:0;line-height:1.6;">${item.text}</p></div>`).join('')}</div></div></section>`;
+}
+JSFN;

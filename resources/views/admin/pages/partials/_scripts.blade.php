@@ -288,9 +288,11 @@ removeGridColumn(gridId) {
     // =========================================================================
     // INIT
     // =========================================================================
+    activeWidgetInstances: {}, // Stores active widget instances by ID
     init(options = {}) {
       this.darkMode = localStorage.getItem('builder_dark') === 'true';
       this.snapGrid = localStorage.getItem('builder_snap') === 'true';
+      this.autoInitWidgets();
       
       // Load initial data
       if (__WB_INITIAL_PAGE) {
@@ -309,6 +311,38 @@ removeGridColumn(gridId) {
 
       this.$watch('snapGrid', v => localStorage.setItem('builder_snap', v));
       this.$nextTick(() => this.initSortable());
+    },
+
+    autoInitWidgets() {
+        this.$nextTick(() => {
+            const elements = document.querySelectorAll('[data-initialized="false"]');
+            elements.forEach(el => {
+                for (const attr of el.attributes) {
+                    if (attr.name.startsWith('data-') && attr.name.endsWith('-widget') && attr.value === "true") {
+                        const widgetType = attr.name.replace('data-', '').replace('-widget', '');
+                        const settings = el.dataset.settings ? JSON.parse(el.dataset.settings) : {};
+                        this.initializeWidget(widgetType, el, settings);
+                        el.dataset.initialized = "true";
+                    }
+                }
+            });
+        });
+    },
+
+    initializeWidget(type, element, settings) {
+        const name = type.split('-').map(s => s.charAt(0).toUpperCase() + s.slice(1)).join('');
+        const initFn = window['init' + name];
+        if (typeof initFn === 'function') {
+            try {
+                initFn(element, settings);
+            } catch (e) {
+                console.error(`Failed to init widget [${type}]:`, e);
+            }
+        }
+    },
+
+    capitalizeStr(str) {
+        return str.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join('');
     },
 
     initEdit(savedData = null) {
@@ -843,6 +877,7 @@ removeGridColumn(gridId) {
         this.getListByPath(path.listPath).splice(path.index, 1);
       } else {
         this.components = this.removeFromList(id, this.components);
+        this.destroyWidgetInstance(id); // Destroy instance when widget is removed
       }
       if (this.selectedId === id) this.selectedId = null;
       this.markDirty();
@@ -1002,6 +1037,7 @@ removeGridColumn(gridId) {
       const list = this.getListByPath(listPath);
       const widget = this.createWidget(type);
       list.splice(Math.max(0, Math.min(index, list.length)), 0, widget);
+      // The manageWidgetInstance call in renderWidget will pick this up
       this.selectedId = widget.id;
       this.markDirty();
     },
@@ -1324,7 +1360,7 @@ removeGridColumn(gridId) {
     },
         // =========================================================================
     // CANVAS STYLES
-    // =========================================================================
+    // ========================================================== ===============
     canvasContainerStyle() {
       const widths = { desktop: '100%', tablet: '800px', mobile: '420px' };
       return `max-width:${widths[this.previewMode]||'100%'};`;
@@ -1428,3 +1464,6 @@ removeGridColumn(gridId) {
   }; // end return
 }
 </script>
+
+{{-- Per-widget JavaScript modules (pushed from individual widget files) --}}
+@stack('widget-scripts')

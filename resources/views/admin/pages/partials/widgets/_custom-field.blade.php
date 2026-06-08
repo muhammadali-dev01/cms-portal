@@ -1,26 +1,28 @@
 {{--
 | Widget: Custom Field | Type: custom-field | Category: Dynamic | Icon: fa-database
+|
+| Modular widget — edit files in widgets/custom-field/config/
+|   registration.php  — panel listing
+|   defaults.php      — default settings
+|   render.php        — canvas HTML
+|   panel.php         — sidebar controls
+|   icon.php          — picker icon
+|   layouts.php       — child layout rules (layout widgets only)
+|   scripts.blade.php — loads custom-field.js
+|
+| JavaScript: resources/js/page-builder/widgets/custom-field.js
 --}}
-@php $widgetCategories['Dynamic'][] = ['type'=>'custom-field','label'=>'Custom Field','icon'=>'fa-database']; @endphp
-@php
-$widgetDefaults['custom-field'] = function($base) {
-    return array_merge($base,['fieldKey'=>'custom_key','fieldValue'=>'Custom Value']);
-};
-@endphp
-@php
-$widgetRenders['custom-field'] = <<<'JSFN'
-(comp, id, cls, wrapStyle, s, self) => {
-  return `<div ${id} class="${cls}" style="${wrapStyle};padding:12px;background:#f8fafc;border-radius:8px;display:flex;gap:8px;"><span style="font-weight:600;color:#64748b;">${s.fieldKey||'Key'}:</span><span>${s.fieldValue||'Value'}</span></div>`;
-}
-JSFN;
-@endphp
-@php
-$widgetPanels['custom-field'] = <<<'JSFN'
-(field, w) => `
-${field('Key','fieldKey','text','field_name')}
-${field('Value','fieldValue','text','Field value')}
-`
-JSFN;
-@endphp
-@php $widgetIcons['custom-field'] = 'fa-database'; @endphp
 
+@php
+$widgetPath = resource_path('views/admin/pages/partials/widgets/custom-field/config');
+include $widgetPath . '/registration.php';
+include $widgetPath . '/defaults.php';
+include $widgetPath . '/render.php';
+include $widgetPath . '/panel.php';
+include $widgetPath . '/icon.php';
+if (file_exists($widgetPath . '/layouts.php')) {
+    include $widgetPath . '/layouts.php';
+}
+@endphp
+
+@include('admin.pages.partials.widgets.custom-field.config.scripts')
