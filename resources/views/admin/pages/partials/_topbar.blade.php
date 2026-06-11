@@ -142,33 +142,32 @@
 
   <div class="h-6 w-px bg-gray-200 dark:bg-gray-700 mx-1"></div>
 
-  {{-- ── Save ────────────────────────────────────────────────────────── --}}
-  <button @click="savePage()"
-    class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 flex items-center gap-1.5">
-    <i class="fas fa-save"></i> Save
-  </button>
-
-  {{-- ── Publish ─────────────────────────────────────────────────────── --}}
-  <button @click="publishPage()"
-    class="px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-500 text-white hover:bg-brand-600 flex items-center gap-1.5">
-    <i class="fas fa-globe"></i> Publish
-  </button>
-
-	  {{-- ── Theme Mode Buttons ────────────────────────────────────────── --}}
   @php $isTheme = isset($isThemeMode) && $isThemeMode; $themeId = $themeId ?? null; @endphp
+
   @if($isTheme && $themeId)
-    <button @click="saveThemeContent()"
-      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-purple-600 text-white hover:bg-purple-700 flex items-center gap-1.5">
-      <i class="fas fa-save"></i> Save Theme
+    {{-- Theme mode: draft / publish --}}
+    <button @click="saveThemeContent()" :disabled="saving"
+      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-purple-600 text-white hover:bg-purple-700 flex items-center gap-1.5 disabled:opacity-50">
+      <i class="fas fa-save"></i> Save Draft
     </button>
-    <button @click="publishTheme()"
-      class="px-4 py-1.5 rounded-lg text-xs font-bold bg-green-600 text-white hover:bg-green-700 flex items-center gap-1.5">
+    <button @click="publishTheme()" :disabled="saving"
+      class="px-4 py-1.5 rounded-lg text-xs font-bold bg-green-600 text-white hover:bg-green-700 flex items-center gap-1.5 disabled:opacity-50">
       <i class="fas fa-globe"></i> Publish
     </button>
     <a href="{{ route('admin.themes.index') }}"
       class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 flex items-center gap-1.5">
       <i class="fas fa-times"></i> Exit
     </a>
+  @else
+    {{-- Page mode: save / publish --}}
+    <button @click="savePage()"
+      class="px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-200 dark:bg-gray-700 hover:bg-gray-300 dark:hover:bg-gray-600 flex items-center gap-1.5">
+      <i class="fas fa-save"></i> Save
+    </button>
+    <button @click="publishPage()"
+      class="px-4 py-1.5 rounded-lg text-xs font-bold bg-brand-500 text-white hover:bg-brand-600 flex items-center gap-1.5">
+      <i class="fas fa-globe"></i> Publish
+    </button>
   @endif
 
 </header>
