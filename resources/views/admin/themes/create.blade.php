@@ -6,7 +6,7 @@
 <div class="p-6 max-w-2xl">
     <div class="flex items-center justify-between mb-6">
         <h1 class="text-2xl font-bold text-gray-900">Install New Theme</h1>
-        <a href="{{ route('admin.themes.index') }}" class="text-blue-600 hover:underline text-sm">← Back to Themes</a>
+        <a href="{{ route('admin.themes.index') }}" class="text-blue-600 hover:underline text-sm">â† Back to Themes</a>
     </div>
 
     @if($errors->any())
@@ -18,14 +18,14 @@
     @endif
 
     <div class="bg-white rounded-lg border border-gray-200 p-6">
-        <form action="{{ route('admin.themes.store') }}" method="POST" enctype="multipart/form-data">
+        <form action="{{ route('admin.themes.store') }}" method="POST" enctype="multipart/form-data" x-data="{ uploading: false }" @submit="uploading = true">
             @csrf
 
             <div class="mb-6">
                 <label class="block text-sm font-medium text-gray-700 mb-2">Theme ZIP File</label>
                 
                 {{-- Drag & Drop Zone --}}
-                <div x-data="{ dragging: false, fileName: '' }"
+                <div x-data="{ dragging: false, fileName: '', handleDrop(event) { const file = event.dataTransfer.files[0]; if (!file) return; if (!file.name.toLowerCase().endsWith('.zip')) { alert('Only ZIP files are accepted.'); return; } const input = document.getElementById('themeFileInput'); const transfer = new DataTransfer(); transfer.items.add(file); input.files = transfer.files; this.fileName = file.name; } }"
                      @dragover.prevent="dragging = true"
                      @dragleave.prevent="dragging = false"
                      @drop.prevent="dragging = false; handleDrop($event)"
@@ -58,18 +58,25 @@
                     <i class="fas fa-info-circle text-blue-500 mr-2"></i> Supported Theme Formats
                 </h3>
                 <ul class="text-sm text-gray-600 space-y-1 ml-6">
-                    <li>• HTML templates (index.html, style.css)</li>
-                    <li>• Bootstrap / Tailwind themes</li>
-                    <li>• WordPress themes (style.css with metadata)</li>
-                    <li>• Any ZIP with HTML/CSS/JS files</li>
+                    <li>â€¢ HTML templates (index.html, style.css)</li>
+                    <li>â€¢ Bootstrap / Tailwind themes</li>
+                    <li>â€¢ WordPress themes (style.css with metadata)</li>
+                    <li>â€¢ Any ZIP with HTML/CSS/JS files</li>
                 </ul>
                 <p class="text-xs text-gray-500 mt-2">
                     Your theme will be automatically converted to our standard format.
                 </p>
             </div>
 
-            <button type="submit" 
-                    class="w-full bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-medium text-sm">
+            <div x-show="uploading" class="mb-4">
+                <div class="w-full bg-gray-200 rounded-full h-2">
+                    <div class="bg-blue-600 h-2 rounded-full animate-pulse w-full"></div>
+                </div>
+                <p class="text-sm text-gray-500 mt-2 text-center">Uploading and validating theme package...</p>
+            </div>
+
+            <button type="submit" :disabled="uploading"
+                    class="w-full bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-medium text-sm disabled:opacity-50">
                 <i class="fas fa-upload mr-2"></i> Install Theme
             </button>
         </form>

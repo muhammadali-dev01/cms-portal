@@ -24,5 +24,6 @@ class DatabaseSeeder extends Seeder
 
         // Add the Default Template Seeder here
         $this->call(DefaultTemplateSeeder::class);
+        $this->call(ThemeSeeder::class);
     }
 }

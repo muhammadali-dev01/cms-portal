@@ -18,6 +18,7 @@ use App\Http\Controllers\MenuController;
 use App\Http\Controllers\HeaderTemplateController;
 use App\Http\Controllers\FooterTemplateController;
 use App\Http\Controllers\SessionController;
+use App\Http\Controllers\ThemeController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'admin.auth'])
@@ -125,18 +126,26 @@ Route::middleware(['auth', 'admin.auth'])
         Route::delete('/footers/{footerTemplate}', [FooterTemplateController::class, 'destroy'])->name('footers.destroy');
         Route::post('/footers/{footerTemplate}/set-default', [FooterTemplateController::class, 'setDefault'])->name('footers.set-default');
 
-                // ============================================================
+        // ============================================================
         // ========== THEME ROUTES (THEME SYSTEM) ======================
         // ============================================================
-        Route::get('/themes', [App\Http\Controllers\ThemeController::class, 'index'])->name('themes.index');
-        Route::get('/themes/create', [App\Http\Controllers\ThemeController::class, 'create'])->name('themes.create');
-        Route::post('/themes', [App\Http\Controllers\ThemeController::class, 'store'])->name('themes.store');
-        Route::post('/themes/{theme}/activate', [App\Http\Controllers\ThemeController::class, 'activate'])->name('themes.activate');
-        Route::delete('/themes/{theme}', [App\Http\Controllers\ThemeController::class, 'destroy'])->name('themes.destroy');
-        Route::get('/themes/{theme}/preview', [App\Http\Controllers\ThemeController::class, 'preview'])->name('themes.preview');
-                Route::get('/themes/{theme}/customize', [App\Http\Controllers\ThemeController::class, 'customize'])->name('themes.customize');
-        Route::post('/themes/{theme}/settings', [App\Http\Controllers\ThemeController::class, 'updateSettings'])->name('themes.updateSettings');
-	        Route::post('/themes/{theme}/save-content', [App\Http\Controllers\ThemeController::class, 'saveThemeContent'])->name('themes.saveContent');
+        Route::get('/themes', [ThemeController::class, 'index'])->name('themes.index');
+        Route::get('/themes/create', [ThemeController::class, 'create'])->name('themes.create');
+        Route::post('/themes/import', [ThemeController::class, 'store'])->name('themes.store');
+        Route::post('/themes', [ThemeController::class, 'store'])->name('themes.store.legacy');
+        Route::get('/themes/{theme}', [ThemeController::class, 'show'])->name('themes.show');
+        Route::put('/themes/{theme}', [ThemeController::class, 'update'])->name('themes.update');
+        Route::delete('/themes/{theme}', [ThemeController::class, 'destroy'])->name('themes.destroy');
+        Route::post('/themes/{theme}/activate', [ThemeController::class, 'activate'])->name('themes.activate');
+        Route::get('/themes/{theme}/preview', [ThemeController::class, 'preview'])->name('themes.preview');
+        Route::get('/themes/{theme}/customize', [ThemeController::class, 'customize'])->name('themes.customize');
+        Route::post('/themes/{theme}/save-draft', [ThemeController::class, 'saveDraft'])->name('themes.saveDraft');
+        Route::post('/themes/{theme}/publish', [ThemeController::class, 'publish'])->name('themes.publish');
+        Route::get('/themes/{theme}/export', [ThemeController::class, 'export'])->name('themes.export');
+        Route::get('/themes/{theme}/versions', [ThemeController::class, 'versions'])->name('themes.versions');
+        Route::post('/themes/{theme}/versions/{version}/restore', [ThemeController::class, 'restore'])->name('themes.restore');
+        Route::post('/themes/{theme}/settings', [ThemeController::class, 'updateSettings'])->name('themes.updateSettings');
+        Route::post('/themes/{theme}/save-content', [ThemeController::class, 'saveThemeContent'])->name('themes.saveContent');
         // ============================================================
         // ========== PAGE VERSIONING ROUTES (PHASE 2) ================
         // ============================================================

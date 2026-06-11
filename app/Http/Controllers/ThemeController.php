@@ -2,154 +2,150 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ThemeImportRequest;
 use App\Models\Theme;
+use App\Models\ThemeVersion;
 use App\Services\ThemeService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class ThemeController extends Controller
 {
-    protected $themeService;
+    public function __construct(
+        protected ThemeService $themeService
+    ) {}
 
-    public function __construct(ThemeService $themeService)
-    {
-        $this->themeService = $themeService;
-    }
-
-    /**
-     * List all themes.
-     */
     public function index()
     {
-        $themes = Theme::all();
-        $activeTheme = Theme::getActive();
-        return view('admin.themes.index', compact('themes', 'activeTheme'));
+        $themes = Theme::with(['latestVersion', 'assignment'])->get();
+        $active = $themes->firstWhere('is_active', true);
+        $builtin = $themes->where('source_type', 'builtin');
+        $imported = $themes->where('source_type', 'imported');
+
+        return view('admin.themes.index', compact('active', 'builtin', 'imported', 'themes'));
     }
 
-    /**
-     * Show install theme form.
-     */
     public function create()
     {
         return view('admin.themes.create');
     }
 
-    /**
-     * Upload and install a new theme.
-     */
-    public function store(Request $request)
+    public function store(ThemeImportRequest $request)
     {
-        $request->validate([
-            'theme_zip' => 'required|file|mimes:zip|max:51200', // 50MB max
-        ]);
+        try {
+            $this->themeService->importFromZip(
+                $request->file('theme_zip'),
+                auth()->id() ?? 0
+            );
 
-        $result = $this->themeService->installFromZip($request->file('theme_zip'));
-
-        if ($result['success']) {
             return redirect()->route('admin.themes.index')
-                ->with('success', $result['message']);
+                ->with('success', 'Theme installed successfully!');
+        } catch (ValidationException $e) {
+            return back()
+                ->withErrors($e->errors())
+                ->with('error', collect($e->errors())->flatten()->first());
         }
-
-        return back()->with('error', $result['message']);
     }
 
-    /**
-     * Activate a theme.
-     */
-    public function activate($id)
+    public function show(Theme $theme)
     {
-        $theme = Theme::findOrFail($id);
-        $theme->setAsActive();
+        $theme->load(['versions', 'assets', 'assignment']);
 
-        return response()->json([
-            'success' => true,
-            'message' => "Theme '{$theme->name}' activated successfully!",
+        return response()->json($theme);
+    }
+
+    public function update(Request $request, Theme $theme)
+    {
+        $validated = $request->validate([
+            'name' => 'sometimes|string|max:150',
+            'description' => 'sometimes|nullable|string',
+            'author' => 'sometimes|nullable|string|max:150',
         ]);
+
+        $theme->update($validated);
+
+        return redirect()->route('admin.themes.index')
+            ->with('success', 'Theme updated successfully!');
     }
 
-    /**
-     * Delete a theme.
-     */
-    public function destroy($id)
+    public function activate(Theme $theme)
     {
-        $theme = Theme::findOrFail($id);
+        $this->themeService->activateTheme($theme, auth()->id() ?? 0);
 
-        // Don't allow deleting the active theme
-        if ($theme->is_active) {
+        if (request()->expectsJson()) {
             return response()->json([
-                'success' => false,
-                'message' => 'Cannot delete the active theme. Activate another theme first.',
-            ], 400);
+                'success' => true,
+                'message' => "Theme '{$theme->name}' activated successfully!",
+            ]);
         }
 
-        // Don't allow deleting builtin themes
-        if ($theme->is_builtin) {
-            return response()->json([
-                'success' => false,
-                'message' => 'Cannot delete built-in themes.',
-            ], 400);
-        }
-
-        // Delete theme folder
-        $themePath = public_path($theme->theme_path);
-        if (is_dir($themePath)) {
-            $this->deleteDirectory($themePath);
-        }
-
-        $theme->delete();
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Theme deleted successfully!',
-        ]);
+        return back()->with('success', "Theme '{$theme->name}' activated successfully!");
     }
 
-	        public function customize($id)
+    public function preview(Theme $theme)
     {
-        $theme = Theme::findOrFail($id);
-        $theme->setAsActive();
-        
+        $themeSettings = $theme->published_config ?? $theme->settings ?? [];
+
+        return view('admin.themes.preview', compact('theme', 'themeSettings'));
+    }
+
+    public function customize(Theme $theme)
+    {
+        $config = $theme->draft_config ?? $theme->settings ?? [];
+
         $page = (object) [
             'id' => null,
             'title' => 'Theme: ' . $theme->name,
             'content' => json_encode([
-                'components' => $theme->settings['components'] ?? [], 
-                'globalStyles' => $theme->settings['globalStyles'] ?? []
+                'components' => $config['components'] ?? [],
+                'globalStyles' => $config['globalStyles'] ?? ($config['settings']['globalStyles'] ?? []),
             ]),
-            'status' => 'draft',
+            'status' => $theme->status,
         ];
-        
+
         return view('admin.pages.create', [
             'page' => $page,
+            'theme' => $theme,
             'themeId' => $theme->id,
             'isThemeMode' => true,
         ]);
     }
 
+    public function saveDraft(Request $request, Theme $theme)
+    {
+        $validated = $request->validate(['config' => 'required|array']);
+        $theme = $this->themeService->saveDraft($theme, $validated['config']);
+
+        return response()->json([
+            'success' => true,
+            'status' => $theme->status,
+        ]);
+    }
+
+    public function publish(Theme $theme)
+    {
+        $theme = $this->themeService->publishDraft($theme, auth()->id() ?? 0);
+
+        return response()->json([
+            'success' => true,
+            'published_at' => $theme->last_published_at?->toISOString(),
+        ]);
+    }
+
+    /** @deprecated Use saveDraft() */
     public function saveThemeContent(Request $request, $id)
     {
         $theme = Theme::findOrFail($id);
-        $settings = $theme->settings ?? [];
-        $settings['components'] = $request->components ?? [];
-        $settings['globalStyles'] = $request->globalStyles ?? [];
-        $theme->settings = $settings;
-        $theme->save();
-        
-        return response()->json(['success' => true, 'message' => 'Theme saved!']);
-    }
-    /**
-     * Preview a theme.
-     */
-    public function preview($id)
-    {
-        $theme = Theme::findOrFail($id);
-        $themeSettings = $theme->settings ?? [];
-        
-        return view('admin.themes.preview', compact('theme', 'themeSettings'));
+
+        return $this->saveDraft($request->merge([
+            'config' => [
+                'components' => $request->components ?? [],
+                'globalStyles' => $request->globalStyles ?? [],
+            ],
+        ]), $theme);
     }
 
-	    /**
-     * Update theme settings.
-     */
+    /** @deprecated Use saveDraft() */
     public function updateSettings(Request $request, $id)
     {
         $theme = Theme::findOrFail($id);
@@ -162,19 +158,57 @@ class ThemeController extends Controller
         ]);
     }
 
-    /**
-     * Recursively delete a directory.
-     */
-    private function deleteDirectory($dir)
+    public function export(Theme $theme)
     {
-        if (!is_dir($dir)) return;
-        
-        $items = array_diff(scandir($dir), ['.', '..']);
-        foreach ($items as $item) {
-            $path = $dir . DIRECTORY_SEPARATOR . $item;
-            is_dir($path) ? $this->deleteDirectory($path) : unlink($path);
+        $data = $this->themeService->exportToJson($theme);
+
+        return response()->json($data)
+            ->header('Content-Disposition', 'attachment; filename="' . $theme->slug . '-theme.json"');
+    }
+
+    public function versions(Theme $theme)
+    {
+        return response()->json(
+            $theme->versions()
+                ->select('id', 'version_number', 'status', 'change_note', 'created_at')
+                ->get()
+        );
+    }
+
+    public function restore(Theme $theme, ThemeVersion $version)
+    {
+        abort_unless($version->theme_id === $theme->id, 404);
+
+        $this->themeService->restoreVersion($version, auth()->id() ?? 0);
+
+        return redirect()
+            ->route('admin.themes.customize', $theme)
+            ->with('success', 'Theme version restored and published.');
+    }
+
+    public function destroy(Theme $theme)
+    {
+        try {
+            $this->themeService->deleteTheme($theme);
+        } catch (ValidationException $e) {
+            if (request()->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => collect($e->errors())->flatten()->first(),
+                ], 400);
+            }
+
+            return back()->with('error', collect($e->errors())->flatten()->first());
         }
-        
-        rmdir($dir);
+
+        if (request()->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Theme deleted successfully!',
+            ]);
+        }
+
+        return redirect()->route('admin.themes.index')
+            ->with('success', 'Theme deleted successfully!');
     }
 }
