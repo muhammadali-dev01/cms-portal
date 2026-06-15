@@ -68,7 +68,7 @@ $widgetRenders['grid'] = <<<'JSFN'
   const cellsHtml = cells.map((cell, i) => {
     const cellContent = self.renderCanvasList(cell, `cells:${comp.id}:${i}`);
     const borderStyle = (s.showColBorder && i > 0)
-      ? `border-left:1px solid ${s.colBorderColor || '#e2e8f0'}; padding-left:${gap}px;`
+      ? `border-left:1px solid ${s.colBorderColor || 'var(--theme-color-border, #e2e8f0)'}; padding-left:${gap}px;`
       : '';
 
     const quickAddButtons = isEditing ? `

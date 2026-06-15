@@ -10,6 +10,10 @@ if (file_exists($maintenance = __DIR__.'/../storage/framework/maintenance.php'))
     require $maintenance;
 }
 
+require __DIR__.'/../bootstrap/first_run.php';
+
+cms_first_run_bootstrap(dirname(__DIR__));
+
 // Register the Composer autoloader...
 require __DIR__.'/../vendor/autoload.php';
 

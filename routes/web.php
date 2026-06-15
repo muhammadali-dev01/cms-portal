@@ -16,10 +16,18 @@ use App\Http\Controllers\UserManagementController;
 use App\Http\Controllers\RoleManagementController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\HeaderTemplateController;
+use App\Http\Controllers\InstallController;
 use App\Http\Controllers\FooterTemplateController;
 use App\Http\Controllers\SessionController;
 use App\Http\Controllers\ThemeController;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/install', [InstallController::class, 'index'])->name('install.index');
+Route::post('/install', [InstallController::class, 'store'])->name('install.store');
+
+Route::redirect('/dashboard', '/admin/dashboard')
+    ->middleware('auth')
+    ->name('dashboard');
 
 Route::middleware(['auth', 'admin.auth'])
     ->prefix('admin')

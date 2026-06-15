@@ -183,6 +183,8 @@ Stored as key/value pairs, including:
 
 ## 7. Installation From Scratch
 
+If you deploy this project in a local web server and point the browser at the extracted project folder, the root URL will redirect to the installer until the CMS is marked as installed.
+
 ### Requirements
 
 - PHP `8.3+`

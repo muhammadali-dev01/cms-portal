@@ -3,21 +3,33 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Setting extends Model
 {
     protected $fillable = ['key', 'value'];
 
+    public static function allCached(): array
+    {
+        return Cache::rememberForever('settings.all', function () {
+            return static::pluck('value', 'key')->toArray();
+        });
+    }
+
     public static function getValue(string $key, mixed $default = null): mixed
     {
-        return static::where('key', $key)->value('value') ?? $default;
+        return static::allCached()[$key] ?? $default;
     }
 
     public static function setValue(string $key, mixed $value): self
     {
-        return static::updateOrCreate(
+        $setting = static::updateOrCreate(
             ['key' => $key],
             ['value' => $value]
         );
+
+        Cache::forget('settings.all');
+
+        return $setting;
     }
 }

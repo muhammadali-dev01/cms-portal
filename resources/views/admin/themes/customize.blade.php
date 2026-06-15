@@ -251,7 +251,9 @@
                         <html>
                         <head>
                             <style>${style}</style>
-                            <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+                            <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+                            <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+                            <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
                         </head>
                         <body style="margin:0; padding:0;">
                             <header style="padding:20px 40px; border-bottom:1px solid #e2e8f0;">

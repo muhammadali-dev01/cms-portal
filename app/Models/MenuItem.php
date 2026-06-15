@@ -13,14 +13,17 @@ class MenuItem extends Model
 
     protected $fillable = [
         'menu_id',
-        'label',      // Changed from 'title' to 'label'
+        'title',
+        'label',
         'url',
+        'page_id',
         'order',
+        'sort_order',
         'parent_id',
     ];
 
     protected $casts = [
-        'order' => 'integer',
+        'sort_order' => 'integer',
     ];
 
     public function menu(): BelongsTo
@@ -33,18 +36,23 @@ class MenuItem extends Model
         return $this->belongsTo(MenuItem::class, 'parent_id');
     }
 
+    public function page(): BelongsTo
+    {
+        return $this->belongsTo(Page::class);
+    }
+
     public function children(): HasMany
     {
-        return $this->hasMany(MenuItem::class, 'parent_id')->orderBy('order', 'asc');
+        return $this->hasMany(MenuItem::class, 'parent_id')->orderBy('sort_order', 'asc');
     }
 
     public static function getForMenu(int $menuId)
     {
         return self::where('menu_id', $menuId)
             ->whereNull('parent_id')
-            ->orderBy('order', 'asc')
+            ->orderBy('sort_order', 'asc')
             ->with(['children' => function ($query) {
-                $query->orderBy('order', 'asc');
+                $query->orderBy('sort_order', 'asc');
             }])
             ->get();
     }
