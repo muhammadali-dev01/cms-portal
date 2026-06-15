@@ -23,15 +23,15 @@ return [
     | Compiled View Path
     |--------------------------------------------------------------------------
     |
-    | Blade compiles views to PHP files before rendering them. On this Windows
-    | setup, repo-local rename operations are restricted, so compiled views are
-    | stored in a writable temp directory instead of storage/framework/views.
+    | Blade compiles views to PHP files before rendering them. Use a writable
+    | temp directory so the project stays portable across machines and fresh
+    | installs, while avoiding repo-local rename issues on Windows.
     |
     */
 
     'compiled' => env(
         'VIEW_COMPILED_PATH',
-        'C:/Users/malik/AppData/Local/Temp/cms-portal-views'
+        sys_get_temp_dir().DIRECTORY_SEPARATOR.'cms-portal-views'
     ),
 
 ];
