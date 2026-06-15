@@ -125,6 +125,8 @@ if (! function_exists('cms_first_run_bootstrap')) {
             $detected .= '/'.$basePath;
         }
 
+        $detected = preg_replace('#(?<!:)//+#', '/', $detected) ?? $detected;
+
         return rtrim($detected !== '' ? $detected : $fallback, "/\\");
     }
 

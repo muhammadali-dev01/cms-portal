@@ -21,10 +21,16 @@ class CmsUrl
 
         $path = ltrim($path, '/');
 
+        $url = $baseUrl === ''
+            ? '/'.$path
+            : ($path === '' ? $baseUrl : $baseUrl.'/'.$path);
+
+        $url = preg_replace('#(?<!:)//+#', '/', $url) ?? $url;
+
         if ($baseUrl === '') {
-            return '/'.$path;
+            return $url === '' ? '/' : $url;
         }
 
-        return $path === '' ? $baseUrl : $baseUrl.'/'.$path;
+        return $url === '' ? '/' : $url;
     }
 }

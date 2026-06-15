@@ -10,12 +10,12 @@ class Installation
 {
     public static function complete(): bool
     {
-        if (self::isTruthy(config('installer.installed'))) {
-            return true;
-        }
-
         try {
             if (! Schema::hasTable('settings')) {
+                return false;
+            }
+
+            if (! self::isTruthy(config('installer.installed'))) {
                 return false;
             }
 
