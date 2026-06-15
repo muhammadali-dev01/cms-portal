@@ -127,16 +127,15 @@ class PageController extends Controller
             'meta_description' => $request->input('meta_description'),
         ];
 
-        $hasChanges = $oldData != $newData;
-        if ($hasChanges) {
+        if ($oldData != $newData) {
             $latestVersion = $page->versions()->max('version_number') ?? 1.0;
             $newVersionNumber = round($latestVersion + 0.1, 1);
 
             PageVersion::create([
                 'page_id' => $page->id,
                 'version_number' => $newVersionNumber,
-                'content' => $newData,
-                'change_note' => 'Page updated',
+                'content' => $oldData,
+                'change_note' => 'Snapshot before page update',
                 'saved_by' => $request->user()->id,
             ]);
         }

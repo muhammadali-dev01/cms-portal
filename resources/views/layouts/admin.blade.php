@@ -7,7 +7,9 @@
     <title>@yield('title', 'Admin') | {{ config('app.name', 'CMS Portal') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
 </head>
 <body class="bg-gray-100 font-sans antialiased">
     <div class="min-h-screen">
@@ -195,6 +197,10 @@
     </script>
 
     <style>
+        [x-cloak] {
+            display: none !important;
+        }
+
         @keyframes slide-in {
             from {
                 transform: translateX(100%);

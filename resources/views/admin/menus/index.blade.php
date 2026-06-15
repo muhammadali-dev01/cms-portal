@@ -33,10 +33,19 @@
                                         Default
                                     </span>
                                 @endif
+                                <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-slate-100 text-slate-700">
+                                    {{ ucfirst($menu->kind ?? 'navigation') }}
+                                </span>
+                                <span class="px-2 py-0.5 text-xs font-medium rounded-full bg-indigo-100 text-indigo-700">
+                                    {{ ucfirst($menu->scope ?? 'static') }}
+                                </span>
                             </div>
                             <div class="flex items-center gap-4 mt-1 text-sm text-gray-500">
                                 <span>{{ $menu->items_count }} items</span>
                                 <span>Slug: {{ $menu->slug }}</span>
+                                @if ($menu->page)
+                                    <span>Page: {{ $menu->page->title }}</span>
+                                @endif
                                 <span>Created: {{ $menu->created_at->format('M d, Y') }}</span>
                             </div>
                         </div>
