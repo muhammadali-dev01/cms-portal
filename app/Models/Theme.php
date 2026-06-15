@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Theme extends Model
 {
@@ -35,11 +36,19 @@ class Theme extends Model
         // Activate this theme
         $this->is_active = true;
         $this->save();
+        self::forgetActiveCache();
     }
 
     public static function getActive()
     {
-        return self::where('is_active', true)->first();
+        return Cache::rememberForever('themes.active', function () {
+            return self::where('is_active', true)->first();
+        });
+    }
+
+    public static function forgetActiveCache(): void
+    {
+        Cache::forget('themes.active');
     }
 
     public function getSetting(string $key, $default = null)

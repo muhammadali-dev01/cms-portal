@@ -96,6 +96,7 @@ class ThemeController extends Controller
         }
 
         $theme->delete();
+        Theme::forgetActiveCache();
 
         return response()->json([
             'success' => true,
@@ -133,6 +134,7 @@ class ThemeController extends Controller
         $settings['globalStyles'] = $request->globalStyles ?? [];
         $theme->settings = $settings;
         $theme->save();
+        Theme::forgetActiveCache();
         
         return response()->json(['success' => true, 'message' => 'Theme saved!']);
     }
@@ -155,6 +157,7 @@ class ThemeController extends Controller
         $theme = Theme::findOrFail($id);
         $theme->settings = $request->settings;
         $theme->save();
+        Theme::forgetActiveCache();
 
         return response()->json([
             'success' => true,
