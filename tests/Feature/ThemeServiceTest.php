@@ -65,6 +65,33 @@ class ThemeServiceTest extends TestCase
         $this->assertFileExists($this->publicPath.'/themes/valid-theme/theme.json');
     }
 
+    public function test_import_from_plain_html_zip_normalizes_theme_contract(): void
+    {
+        $service = app(ThemeService::class);
+        $file = $this->themeZip('plain-html-theme.zip', [
+            'plain-html-theme/Documentation/index.html' => '<html><body>Docs only</body></html>',
+            'plain-html-theme/site/index.html' => '<html><head><link rel="stylesheet" href="assets/css/style.css"></head><body><header>Header</header><main>Home</main><footer>Footer</footer></body></html>',
+            'plain-html-theme/site/assets/css/style.css' => ':root { --primary-color: #112233; --secondary-color: #445566; --body-font: Arial, sans-serif; } body { color: #778899; }',
+            'plain-html-theme/site/assets/js/app.js' => 'console.log("plain theme");',
+        ]);
+
+        $theme = $service->importFromZip($file, 11);
+
+        $this->assertSame('Plain Html Theme', $theme->name);
+        $this->assertSame('plain-html-theme', $theme->slug);
+        $this->assertSame('#112233', $theme->published_config['tokens']['color_primary']);
+        $this->assertSame('#445566', $theme->published_config['tokens']['color_secondary']);
+        $this->assertNotEmpty($theme->published_config['assets']['css']);
+        $this->assertSame('#112233', $theme->settings['colors']['primary']);
+        $this->assertFileExists($this->publicPath.'/themes/plain-html-theme/templates/home.blade.php');
+        $this->assertStringNotContainsString('Docs only', file_get_contents($this->publicPath.'/themes/plain-html-theme/templates/home.blade.php'));
+        $this->assertDatabaseHas('theme_imports', [
+            'theme_id' => $theme->id,
+            'filename' => 'plain-html-theme.zip',
+            'status' => 'success',
+        ]);
+    }
+
     public function test_import_from_zip_with_invalid_zip_creates_failed_import_audit(): void
     {
         $service = app(ThemeService::class);
@@ -165,6 +192,130 @@ class ThemeServiceTest extends TestCase
         $this->assertSame(2, ThemeVersion::where('theme_id', $theme->id)->count());
     }
 
+    public function test_active_theme_returns_published_config_with_tokens(): void
+    {
+        Theme::create([
+            'name' => 'Token Active',
+            'slug' => 'token-active',
+            'is_active' => true,
+            'status' => 'published',
+            'published_config' => [
+                'tokens' => ['color_primary' => '#7c3aed'],
+            ],
+        ]);
+
+        $active = app(ThemeService::class)->getActive();
+
+        $this->assertNotNull($active);
+        $this->assertEquals('#7c3aed', $active->published_config['tokens']['color_primary']);
+    }
+
+    public function test_save_draft_merges_config_without_losing_existing_keys(): void
+    {
+        $theme = Theme::create([
+            'name' => 'Merge Draft',
+            'slug' => 'merge-draft',
+            'published_config' => [
+                'tokens' => ['color_primary' => '#ff0000', 'font_heading' => 'Inter'],
+                'layout' => ['max_width' => '1280px'],
+            ],
+        ]);
+
+        app(ThemeService::class)->saveDraft($theme, [
+            'tokens' => ['color_primary' => '#00ff00'],
+        ]);
+
+        $theme->refresh();
+        $this->assertEquals('#00ff00', $theme->draft_config['tokens']['color_primary']);
+        $this->assertEquals('Inter', $theme->draft_config['tokens']['font_heading']);
+        $this->assertEquals('1280px', $theme->draft_config['layout']['max_width']);
+    }
+
+    public function test_child_theme_merges_parent_tokens(): void
+    {
+        Theme::create([
+            'name' => 'Parent',
+            'slug' => 'parent-theme',
+            'published_config' => [
+                'meta' => ['name' => 'Parent', 'version' => '1.0.0'],
+                'tokens' => [
+                    'color_primary' => '#111111',
+                    'color_secondary' => '#222222',
+                    'font_heading' => 'Inter',
+                ],
+            ],
+        ]);
+
+        $child = Theme::create([
+            'name' => 'Child',
+            'slug' => 'child-theme',
+            'published_config' => [
+                'meta' => [
+                    'name' => 'Child',
+                    'version' => '1.0.0',
+                    'parent_slug' => 'parent-theme',
+                ],
+                'tokens' => [
+                    'color_primary' => '#abcdef',
+                ],
+            ],
+        ]);
+
+        $config = app(ThemeService::class)->resolveConfig($child);
+
+        $this->assertEquals('#abcdef', $config['tokens']['color_primary']);
+        $this->assertEquals('#222222', $config['tokens']['color_secondary']);
+        $this->assertEquals('Inter', $config['tokens']['font_heading']);
+    }
+
+    public function test_export_zip_round_trip_reimports_theme(): void
+    {
+        $service = app(ThemeService::class);
+        $themePath = $this->publicPath.'/themes/round-trip-theme';
+        mkdir($themePath.'/assets/css', 0755, true);
+        file_put_contents($themePath.'/theme.json', json_encode([
+            'name' => 'Round Trip',
+            'slug' => 'round-trip-theme',
+            'version' => '1.0.0',
+        ]));
+        file_put_contents($themePath.'/assets/css/style.css', 'body { color: #123456; }');
+
+        $theme = Theme::create([
+            'name' => 'Round Trip',
+            'slug' => 'round-trip-theme',
+            'version' => '1.0.0',
+            'published_config' => [
+                'meta' => ['name' => 'Round Trip', 'version' => '1.0.0'],
+                'tokens' => ['color_primary' => '#123456'],
+                'assets' => ['css' => ['assets/css/style.css'], 'js' => [], 'fonts' => []],
+            ],
+            'theme_path' => 'themes/round-trip-theme',
+            'source_type' => 'imported',
+        ]);
+
+        $zipPath = $service->exportToZip($theme);
+        $this->assertFileExists($zipPath);
+
+        $theme->delete();
+        $this->deleteDirectory($themePath);
+
+        $file = new UploadedFile($zipPath, 'round-trip-theme.zip', 'application/zip', null, true);
+        $imported = $service->importFromZip($file, 3);
+
+        $this->assertSame('round-trip-theme', $imported->slug);
+        $this->assertEquals('#123456', $imported->published_config['tokens']['color_primary']);
+        $this->assertFileExists($this->publicPath.'/themes/round-trip-theme/theme.json');
+        $this->assertDatabaseHas('theme_imports', [
+            'theme_id' => $imported->id,
+            'filename' => 'round-trip-theme.zip',
+            'status' => 'success',
+        ]);
+
+        if (file_exists($zipPath)) {
+            unlink($zipPath);
+        }
+    }
+
     private function themeZip(string $name, array $entries): UploadedFile
     {
         $path = storage_path('framework/testing/'.$name);
@@ -196,3 +347,4 @@ class ThemeServiceTest extends TestCase
         rmdir($path);
     }
 }
+

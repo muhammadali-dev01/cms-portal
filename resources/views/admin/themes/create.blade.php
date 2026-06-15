@@ -6,7 +6,7 @@
 <div class="p-6 max-w-2xl">
     <div class="flex items-center justify-between mb-6">
         <h1 class="text-2xl font-bold text-gray-900">Install New Theme</h1>
-        <a href="{{ route('admin.themes.index') }}" class="text-blue-600 hover:underline text-sm">â† Back to Themes</a>
+        <a href="{{ route('admin.themes.index') }}" class="text-blue-600 hover:underline text-sm">&larr; Back to Themes</a>
     </div>
 
     @if($errors->any())
@@ -22,6 +22,13 @@
             @csrf
 
             <div class="mb-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2">If slug already exists</label>
+                <select name="import_strategy" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm mb-4">
+                    <option value="fail">Cancel import (default)</option>
+                    <option value="rename">Install with renamed slug</option>
+                    <option value="overwrite">Overwrite existing theme</option>
+                </select>
+
                 <label class="block text-sm font-medium text-gray-700 mb-2">Theme ZIP File</label>
                 
                 {{-- Drag & Drop Zone --}}
@@ -40,7 +47,7 @@
                         <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3 block"></i>
                         <p class="text-gray-600 font-medium mb-1">Drag & Drop your theme ZIP file here</p>
                         <p class="text-sm text-gray-400 mb-2">or click to browse</p>
-                        <p class="text-xs text-gray-400">Only .zip files accepted (max 50MB)</p>
+                        <p class="text-xs text-gray-400">Only .zip files accepted (max {{ config('themes.upload_max_mb', 100) }}MB)</p>
                         
                         <template x-if="fileName">
                             <div class="mt-3 bg-blue-50 text-blue-700 px-3 py-2 rounded-lg inline-block">
@@ -58,10 +65,10 @@
                     <i class="fas fa-info-circle text-blue-500 mr-2"></i> Supported Theme Formats
                 </h3>
                 <ul class="text-sm text-gray-600 space-y-1 ml-6">
-                    <li>â€¢ HTML templates (index.html, style.css)</li>
-                    <li>â€¢ Bootstrap / Tailwind themes</li>
-                    <li>â€¢ WordPress themes (style.css with metadata)</li>
-                    <li>â€¢ Any ZIP with HTML/CSS/JS files</li>
+                    <li>- HTML templates (index.html, style.css)</li>
+                    <li>- Bootstrap / Tailwind themes</li>
+                    <li>- WordPress themes (style.css with metadata)</li>
+                    <li>- Any ZIP with HTML/CSS/JS files</li>
                 </ul>
                 <p class="text-xs text-gray-500 mt-2">
                     Your theme will be automatically converted to our standard format.

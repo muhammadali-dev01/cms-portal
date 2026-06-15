@@ -1,0 +1,16 @@
+{
+    "name": "Sarab 1.0.0",
+    "slug": "sarab-100",
+    "version": "1.0.0",
+    "author": "Unknown",
+    "description": "Imported theme",
+    "screenshot": "screenshot.png",
+    "settings": [],
+    "templates": {
+        "home": "templates/home.blade.php",
+        "page": "templates/page.blade.php",
+        "blog": "templates/blog.blade.php",
+        "header": "templates/header.blade.php",
+        "footer": "templates/footer.blade.php"
+    }
+}

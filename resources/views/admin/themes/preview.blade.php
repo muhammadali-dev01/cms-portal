@@ -61,7 +61,7 @@
                     <i class="fas fa-file-code text-2xl text-gray-400 mb-2 block"></i>
                     <span class="text-sm font-medium">{{ ucfirst($template) }}</span>
                     @php
-                        $templatePath = public_path(str_replace('/', '/templates/', $theme->theme_path) . '/' . $template . '.blade.php');
+                        $templatePath = public_path($theme->theme_path . '/templates/' . $template . '.blade.php');
                     @endphp
                     @if(file_exists($templatePath))
                         <span class="text-xs text-green-600 block mt-1">✓ Available</span>

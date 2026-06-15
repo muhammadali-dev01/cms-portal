@@ -1,7 +1,7 @@
 window._HEADER_CREATE_MODE = false;
 {{--
 |--------------------------------------------------------------------------
-| Partial: _scripts.blade.php  (REFACTORED â€” Slim Core)
+| Partial: _scripts.blade.php  (REFACTORED ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Slim Core)
 | Path:    resources/views/admin/pages/partials/_scripts.blade.php
 |--------------------------------------------------------------------------
 | HOW THE PLUG & PLAY SYSTEM WORKS:
@@ -17,7 +17,7 @@ window._HEADER_CREATE_MODE = false;
 |  2. This file serialises them via @json() into JS constants.
 |
 |  3. renderWidget(), renderSettingsPanel(), getDefaultSettings(),
-|     getWidgetIcon() all read from those JS constants â€” zero
+|     getWidgetIcon() all read from those JS constants ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â zero
 |     hardcoded widget data remains in this file.
 |
 |  TO ADD A NEW WIDGET:
@@ -27,7 +27,7 @@ window._HEADER_CREATE_MODE = false;
 |--------------------------------------------------------------------------
 --}}
 
-{{-- â”€â”€ Collect PHP arrays populated by _register.blade.php â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ --}}
+{{-- ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Collect PHP arrays populated by _register.blade.php ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ --}}
 @php
 // Safety defaults so the file works even without _register.blade.php
 $widgetCategories = $widgetCategories ?? [];
@@ -93,7 +93,7 @@ if (isset($page) && $page) {
 @endphp
 
 <script>
-// â”€â”€ Widget data injected from PHP widget files â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Widget data injected from PHP widget files ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
 const __WB_CATEGORIES = @json($jsCats);
 const __WB_DEFAULTS   = @json($jsDefaults);
 const __WB_RENDERS    = @json($widgetRenders);   // type => 'JS function string'
@@ -106,7 +106,7 @@ const __WB_ROUTES = {
   updateBase: @json(url('/admin/pages')),
 };
 
-// â”€â”€ Safe function executor (avoids eval CSP issues) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Safe function executor (avoids eval CSP issues) ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
 function __execRender(fnStr, comp, id, cls, wrapStyle, s, self) {
   try {
     // fnStr is like: `(comp, id, cls, wrapStyle, s, self) => \`...\``
@@ -117,7 +117,7 @@ function __execRender(fnStr, comp, id, cls, wrapStyle, s, self) {
     return fn(comp, id, cls, wrapStyle, s, self);
   } catch(e) {
     return `<div style="padding:16px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;color:#dc2626;font-size:13px;">
-      <strong>âš  Render Error [${comp.type}]:</strong> ${e.message}
+      <strong>ÃƒÂ¢Ã…Â¡Ã‚Â  Render Error [${comp.type}]:</strong> ${e.message}
     </div>`;
   }
 }
@@ -229,34 +229,146 @@ function pageBuilderV5() {
     ],
     
     addWidgetToGridCell(gridId, columnIndex, widgetType) {
-    const grid = this.findWidget(gridId, this.components);
-    if (!grid) return;
-    
-    grid.settings.cells = grid.settings.cells || [];
-    grid.settings.cells[columnIndex] = grid.settings.cells[columnIndex] || [];
-    
-    const newWidget = this.createWidget(widgetType);
-    grid.settings.cells[columnIndex].push(newWidget);
-    this.pushHistory();
-    this.markDirty();
-    this.showToast(`Added ${widgetType} to column ${columnIndex + 1}`, 'success');
-},
+      const grid = this.findWidget(gridId, this.components);
+      if (!grid) return;
 
-addGridColumn(gridId) {
-    const grid = this.findWidget(gridId, this.components);
-    if (!grid) return;
-    
-    const newColumns = (grid.settings.columns || 2) + 1;
-    if (newColumns > 6) {
+      grid.settings.cells = grid.settings.cells || [];
+      grid.settings.cells[columnIndex] = grid.settings.cells[columnIndex] || [];
+
+      const newWidget = this.createWidget(widgetType);
+      grid.settings.cells[columnIndex].push(newWidget);
+      this.pushHistory();
+      this.markDirty();
+      this.showToast(`Added ${widgetType} to column ${columnIndex + 1}`, 'success');
+    },
+
+    normalizeGridWidths(widths, fallback = ['1fr', '1fr']) {
+      if (Array.isArray(widths)) return [...widths];
+      if (typeof widths === 'string' && widths.trim()) {
+        return widths.split(',').map(v => v.trim()).filter(Boolean);
+      }
+      return [...fallback];
+    },
+
+    applyGridHeaderPreset(gridId) {
+      const grid = this.findWidget(gridId, this.components);
+      if (!grid) return;
+
+      this.pushHistory();
+      const settings = grid.settings || {};
+      const layout = settings.headerLayout || 'logo-nav-cta';
+      const twoColumn = layout === 'logo-nav-plus-cta';
+
+      const logo = this.createWidget('heading');
+      logo.settings = {
+        ...logo.settings,
+        text: 'CMS Portal',
+        tag: 'div',
+        alignment: 'left',
+        color: 'var(--theme-color-text, #1e293b)',
+        fontSize: 24,
+        fontWeight: '800',
+        pt: 0,
+        pb: 0,
+        mt: 0,
+        mb: 0,
+      };
+
+      const nav = this.createWidget('raw-html');
+      nav.settings = {
+        ...nav.settings,
+        code: '<nav class="grid-header-nav" style="display:flex;align-items:center;justify-content:center;gap:24px;font-size:15px;font-weight:600;"><a href="#home" style="text-decoration:none;color:inherit;">Home</a><a href="#about" style="text-decoration:none;color:inherit;">About</a><a href="#services" style="text-decoration:none;color:inherit;">Services</a><a href="#contact" style="text-decoration:none;color:inherit;">Contact</a></nav>',
+        pt: 0,
+        pb: 0,
+        mt: 0,
+        mb: 0,
+      };
+
+      const cta = this.createWidget('button');
+      cta.settings = {
+        ...cta.settings,
+        text: 'Get Started',
+        link: '#get-started',
+        bgColor: 'var(--theme-color-primary, #6366f1)',
+        textColor: '#ffffff',
+        borderRadius: 8,
+        size: 'md',
+        alignment: 'right',
+        pt: 0,
+        pb: 0,
+        mt: 0,
+        mb: 0,
+      };
+
+      Object.assign(settings, {
+        mode: 'header',
+        preset: 'header',
+        headerLayout: layout,
+        columns: twoColumn ? 2 : 3,
+        columnWidths: twoColumn ? ['1fr', 'auto'] : ['auto', '1fr', 'auto'],
+        cells: twoColumn ? [[logo, nav], [cta]] : [[logo], [nav], [cta]],
+        desktopCols: twoColumn ? 2 : 3,
+        tabletCols: 1,
+        mobileCols: 1,
+        alignItems: 'center',
+        gap: settings.headerGap || 24,
+        rowGap: 12,
+        minHeight: 64,
+        equalHeight: false,
+        bgColor: 'transparent',
+        pt: 0,
+        pb: 0,
+        pl: 0,
+        pr: 0,
+      });
+
+      grid.settings = settings;
+      this.selectedId = grid.id;
+      this.markDirty();
+      this.showToast('Header preset applied to Grid Widget', 'success');
+    },
+
+    addGridColumn(gridId) {
+      const grid = this.findWidget(gridId, this.components);
+      if (!grid) return;
+
+      const newColumns = (parseInt(grid.settings.columns) || 2) + 1;
+      if (newColumns > 6) {
         this.showToast('Maximum 6 columns allowed', 'warning');
         return;
-    }
-    
-    grid.settings.columns = newColumns;
-    grid.settings.cells = grid.settings.cells || [];
-    grid.settings.cells.push([]);
-    
-    // Update column widths
+      }
+
+      grid.settings.columns = newColumns;
+      grid.settings.cells = grid.settings.cells || [];
+      grid.settings.cells.push([]);
+
+      const currentWidths = this.normalizeGridWidths(grid.settings.columnWidths);
+      currentWidths.push('1fr');
+      grid.settings.columnWidths = currentWidths;
+
+      if ((parseInt(grid.settings.desktopCols) || 0) < newColumns) grid.settings.desktopCols = newColumns;
+
+      this.pushHistory();
+      this.markDirty();
+      this.showToast('Column added', 'success');
+    },
+
+    removeGridColumn(gridId) {
+      const grid = this.findWidget(gridId, this.components);
+      if (!grid || grid.settings.columns <= 1) return;
+
+      grid.settings.columns--;
+      grid.settings.cells = grid.settings.cells || [];
+      grid.settings.cells.pop();
+
+      const currentWidths = this.normalizeGridWidths(grid.settings.columnWidths);
+      currentWidths.pop();
+      grid.settings.columnWidths = currentWidths.length ? currentWidths : ['1fr'];
+
+      this.pushHistory();
+      this.markDirty();
+      this.showToast('Column removed', 'success');
+    },    // Update column widths
     const currentWidths = (grid.settings.columnWidths || "1fr,1fr").split(",");
     currentWidths.push("1fr");
     grid.settings.columnWidths = currentWidths.join(",");
@@ -285,7 +397,7 @@ removeGridColumn(gridId) {
     this.markDirty();
     this.showToast('Column removed', 'success');
    },
-    // â”€â”€ Loaded from PHP widget files â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Loaded from PHP widget files ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
     widgetCategories: __WB_CATEGORIES,
     widgetLayouts: __WB_LAYOUTS,
 
@@ -428,7 +540,7 @@ removeGridColumn(gridId) {
     },
 
     // =========================================================================
-    // WIDGET DEFAULTS  â† loaded from __WB_DEFAULTS
+    // WIDGET DEFAULTS  ÃƒÂ¢Ã¢â‚¬Â Ã‚Â loaded from __WB_DEFAULTS
     // =========================================================================
     getDefaultSettings(type) {
       // Base defaults (always applied)
@@ -452,7 +564,7 @@ removeGridColumn(gridId) {
     },
 
     // =========================================================================
-    // WIDGET RENDERING  â† render functions loaded from __WB_RENDERS
+    // WIDGET RENDERING  ÃƒÂ¢Ã¢â‚¬Â Ã‚Â render functions loaded from __WB_RENDERS
     // =========================================================================
     renderCanvasList(list, listPath) {
       const items = (list || []).map((comp, index) => this.renderCanvasWidget(comp, listPath, index)).join('');
@@ -486,7 +598,7 @@ removeGridColumn(gridId) {
       comp.type = this.normalizeWidgetType(comp.type);
       const s = comp.settings;
 
-      // â”€â”€ Build wrapStyle â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Build wrapStyle ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
       const pt = s.pt !== undefined ? s.pt : (s.paddingTop||0);
       const pb = s.pb !== undefined ? s.pb : (s.paddingBottom||0);
       const pl = s.pl !== undefined ? s.pl : 0;
@@ -521,13 +633,13 @@ removeGridColumn(gridId) {
       const id  = s.elementId ? `id="${s.elementId}"` : '';
       const cls = s.cssClasses || '';
 
-      // â”€â”€ Look up render function from widget files â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Look up render function from widget files ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
       const fnStr = __WB_RENDERS[comp.type];
       if (fnStr) {
         return __execRender(fnStr, comp, id, cls, wrapStyle, s, this);
       }
 
-      // â”€â”€ Fallback placeholder â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Fallback placeholder ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
       return `<div style="padding:24px;background:#f8fafc;border:2px dashed #e2e8f0;border-radius:10px;text-align:center;color:#94a3b8;">
         <i class="fas fa-puzzle-piece" style="font-size:28px;margin-bottom:8px;display:block;"></i>
         <p style="margin:0;font-size:13px;font-weight:600;">${comp.type}</p>
@@ -592,14 +704,14 @@ removeGridColumn(gridId) {
     },
 
     // =========================================================================
-    // SETTINGS PANEL  â† panels loaded from __WB_PANELS
+    // SETTINGS PANEL  ÃƒÂ¢Ã¢â‚¬Â Ã‚Â panels loaded from __WB_PANELS
     // =========================================================================
     renderSettingsPanel(w = null) {
       w = w || this.selectedWidget();
       if (!w) return '';
       w.type = this.normalizeWidgetType(w.type);
 
-      // â”€â”€ field() helper â€” generates form inputs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ field() helper ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â generates form inputs ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
       const field = (label, key, type, opts = '') => {
         if (type === 'color') {
           return `<div class="mb-2">
@@ -667,23 +779,23 @@ removeGridColumn(gridId) {
         </div>`;
       };
 
-      // â”€â”€ Standard Style Tab â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Standard Style Tab ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
       const styleTab = `
         <div class="space-y-1 pb-2">
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-1 pb-1">ðŸ“ Size</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-1 pb-1">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â Size</p>
           ${field('Width','width','text','e.g. 100%, 600px, auto')}
           ${field('Min Height','height','text','e.g. 400px, 50vh')}
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ðŸ“¦ Padding</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â¦ Padding</p>
           <div class="grid grid-cols-2 gap-x-2">${field('Top','pt','range','0,160,2')}${field('Right','pr','range','0,160,2')}${field('Bottom','pb','range','0,160,2')}${field('Left','pl','range','0,160,2')}</div>
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ðŸ“ Margin</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â Margin</p>
           <div class="grid grid-cols-2 gap-x-2">${field('Top','mt','range','0,120,2')}${field('Bottom','mb','range','0,120,2')}</div>
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ðŸŽ¨ Background</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ÃƒÂ°Ã…Â¸Ã…Â½Ã‚Â¨ Background</p>
           ${field('BG Color','bgColor','color')}
           ${field('Gradient From','bgGradientFrom','color')}
           ${field('Gradient To','bgGradientTo','color')}
           ${field('BG Image','bgImage','image')}
           ${field('Overlay Opacity','overlayOpacity','range','0,1,0.05')}
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ðŸ”² Border</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â² Border</p>
           ${field('Border Width','borderWidth','range','0,10,1')}
           ${field('Border Style','borderStyle','select','<option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option><option value="double">Double</option>')}
           ${field('Border Color','borderColor','color')}
@@ -691,9 +803,9 @@ removeGridColumn(gridId) {
           <div class="grid grid-cols-2 gap-x-2">
             ${field('TL','borderRadiusTL','range','0,80,1')}${field('TR','borderRadiusTR','range','0,80,1')}${field('BR','borderRadiusBR','range','0,80,1')}${field('BL','borderRadiusBL','range','0,80,1')}
           </div>
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ðŸŒ‘ Shadow</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ÃƒÂ°Ã…Â¸Ã…â€™Ã¢â‚¬Ëœ Shadow</p>
           ${field('Shadow','shadow','select','<option value="">None</option><option value="0 1px 4px rgba(0,0,0,0.08)">XS</option><option value="0 4px 16px rgba(0,0,0,0.12)">Small</option><option value="0 8px 32px rgba(0,0,0,0.15)">Medium</option><option value="0 16px 48px rgba(0,0,0,0.2)">Large</option><option value="0 25px 60px rgba(0,0,0,0.3)">XL</option>')}
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">âœï¸ Typography</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ÃƒÂ¢Ã…â€œÃ‚ÂÃƒÂ¯Ã‚Â¸Ã‚Â Typography</p>
           ${field('Font Family','fontFamily','text','Inter, sans-serif')}
           ${field('Font Size','fontSize','range','10,96,1')}
           ${field('Font Weight','fontWeight','select','<option value="">Default</option><option value="300">Light</option><option value="400">Normal</option><option value="500">Medium</option><option value="600">SemiBold</option><option value="700">Bold</option><option value="900">Black</option>')}
@@ -701,7 +813,7 @@ removeGridColumn(gridId) {
           ${field('Line Height','lineHeight','range','1,3,0.1')}
           ${field('Letter Spacing','letterSpacing','range','-2,8,0.1')}
           ${field('Text Transform','textTransform','select','<option value="">None</option><option value="uppercase">UPPERCASE</option><option value="lowercase">lowercase</option><option value="capitalize">Capitalize</option>')}
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ðŸ“Š Display / Flex</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â  Display / Flex</p>
           ${field('Display','display','select','<option value="">Default</option><option value="block">Block</option><option value="flex">Flex</option><option value="inline-flex">Inline Flex</option><option value="grid">Grid</option><option value="none">Hidden</option>')}
           ${field('Flex Direction','flexDir','select','<option value="row">Row</option><option value="column">Column</option><option value="row-reverse">Row Reverse</option><option value="column-reverse">Col Reverse</option>')}
           ${field('Justify','justifyContent','select','<option value="">Default</option><option value="flex-start">Start</option><option value="center">Center</option><option value="flex-end">End</option><option value="space-between">Space Between</option><option value="space-around">Space Around</option>')}
@@ -710,27 +822,27 @@ removeGridColumn(gridId) {
           ${field('Flex Wrap','flexWrap','checkbox')}
         </div>`;
 
-      // â”€â”€ Standard Advanced Tab â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Standard Advanced Tab ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
       const advancedTab = `
         <div class="space-y-1 pb-2">
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-1 pb-1">ðŸ†” Identity</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-1 pb-1">ÃƒÂ°Ã…Â¸Ã¢â‚¬Â Ã¢â‚¬Â Identity</p>
           ${field('CSS ID','elementId','text','my-section')}
           ${field('CSS Classes','cssClasses','text','my-class extra')}
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">âœ¨ Animation</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ÃƒÂ¢Ã…â€œÃ‚Â¨ Animation</p>
           ${field('Animation','animation','select','<option value="">None</option><option value="fadeIn">Fade In</option><option value="slideInUp">Slide Up</option><option value="slideInDown">Slide Down</option><option value="zoomIn">Zoom In</option><option value="bounceIn">Bounce</option>')}
           ${field('Duration (ms)','animDuration','range','100,2000,100')}
           ${field('Delay (ms)','animDelay','range','0,2000,50')}
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ðŸ–±ï¸ Hover Effects</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ÃƒÂ°Ã…Â¸Ã¢â‚¬â€œÃ‚Â±ÃƒÂ¯Ã‚Â¸Ã‚Â Hover Effects</p>
           ${field('Hover BG Color','hoverBg','color')}
           ${field('Hover Text Color','hoverColor','color')}
           ${field('Hover Shadow','hoverShadow','select','<option value="">None</option><option value="0 4px 16px rgba(0,0,0,0.15)">Medium</option><option value="0 12px 40px rgba(0,0,0,0.25)">Large</option>')}
           ${field('Hover Scale','hoverScale','range','0.8,1.3,0.01')}
           ${field('Transition (s)','transition','range','0,1,0.1')}
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ðŸ“± Responsive</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â± Responsive</p>
           ${field('Hide on Desktop','hideDesktop','checkbox')}
           ${field('Hide on Tablet','hideTablet','checkbox')}
           ${field('Hide on Mobile','hideMobile','checkbox')}
-          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">âš™ï¸ Advanced</p>
+          <p class="text-xs font-bold text-gray-400 uppercase tracking-wider pt-2 pb-1">ÃƒÂ¢Ã…Â¡Ã¢â€žÂ¢ÃƒÂ¯Ã‚Â¸Ã‚Â Advanced</p>
           ${field('Opacity','opacity','range','0,1,0.05')}
           ${field('Z-Index','zIndex','range','0,100,1')}
           ${field('Rotate (deg)','rotate','range','-180,180,1')}
@@ -743,7 +855,7 @@ removeGridColumn(gridId) {
           </div>
         </div>`;
 
-      // â”€â”€ Tab switcher (Content / Style / Advanced) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+      // ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ Tab switcher (Content / Style / Advanced) ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬ÃƒÂ¢Ã¢â‚¬ÂÃ¢â€šÂ¬
       const panelFnStr = __WB_PANELS[w.type];
       const contentHtml = panelFnStr
         ? __execPanel(panelFnStr, field, w)
@@ -801,7 +913,7 @@ removeGridColumn(gridId) {
     },
 
     // =========================================================================
-    // WIDGET ICON HELPER  â† loaded from __WB_ICONS
+    // WIDGET ICON HELPER  ÃƒÂ¢Ã¢â‚¬Â Ã‚Â loaded from __WB_ICONS
     // =========================================================================
     getWidgetIcon(type) {
       type = this.normalizeWidgetType(type);
@@ -1147,7 +1259,7 @@ removeGridColumn(gridId) {
       const responses = {
         product:     'Experience the future of productivity with our cutting-edge solution. Designed for professionals who demand excellence.',
         hero:        "Transform Your Digital Presence\n\nDiscover a smarter way to build, grow, and scale your online business.",
-        testimonial: '"This product has completely transformed how our team works. Highly recommended!" â€” Sarah Johnson, Marketing Director',
+        testimonial: '"This product has completely transformed how our team works. Highly recommended!" ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Sarah Johnson, Marketing Director',
         cta:         'Ready to take your business to the next level? Join our growing community today!',
       };
       const key = Object.keys(responses).find(k => this.aiPrompt.toLowerCase().includes(k)) || 'product';

@@ -14,7 +14,8 @@ class ThemeImportRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'theme_zip' => 'required|file|mimes:zip|max:51200',
+            'theme_zip' => sprintf('required|file|mimes:zip|max:%d', config('themes.upload_max_kb', 102400)),
+            'import_strategy' => 'sometimes|in:fail,rename,overwrite',
         ];
     }
 }

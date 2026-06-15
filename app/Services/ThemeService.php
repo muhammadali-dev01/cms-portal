@@ -15,7 +15,10 @@ use ZipArchive;
 
 class ThemeService
 {
-    private const MAX_ZIP_SIZE = 52428800;
+    public function __construct(
+        protected ThemeNormalizer $themeNormalizer
+    ) {}
+
 
     private const BLOCKED_EXTENSIONS = ['php', 'phtml', 'php3', 'php4', 'php5', 'phar', 'exe', 'sh', 'bat'];
 
@@ -29,8 +32,8 @@ class ThemeService
             return ['ZIP file not found.'];
         }
 
-        if (filesize($zipPath) > self::MAX_ZIP_SIZE) {
-            $errors[] = 'File size exceeds 50 MB limit.';
+        if (filesize($zipPath) > $this->maxZipSizeBytes()) {
+            $errors[] = 'File size exceeds '.$this->maxZipSizeMb().' MB limit.';
         }
 
         $zip = new ZipArchive();
@@ -39,6 +42,7 @@ class ThemeService
         }
 
         $hasThemeJson = false;
+        $hasHtmlFile = false;
         $themeJsonContent = null;
 
         for ($i = 0; $i < $zip->numFiles; $i++) {
@@ -56,6 +60,9 @@ class ThemeService
             if (in_array($ext, self::BLOCKED_EXTENSIONS, true)) {
                 $errors[] = "Blocked file type in archive: {$entry}";
             }
+            if (in_array($ext, ['html', 'htm'], true)) {
+                $hasHtmlFile = true;
+            }
 
             $normalized = ltrim(str_replace('\\', '/', $entry), '/');
             if ($normalized === 'theme.json' || str_ends_with($normalized, '/theme.json')) {
@@ -66,8 +73,8 @@ class ThemeService
 
         $zip->close();
 
-        if (! $hasThemeJson) {
-            $errors[] = 'theme.json is missing from the ZIP root.';
+        if (! $hasThemeJson && ! $hasHtmlFile) {
+            $errors[] = 'Theme ZIP must include theme.json or at least one HTML file.';
         } elseif ($themeJsonContent) {
             $json = json_decode($themeJsonContent, true);
             if (! is_array($json)) {
@@ -85,8 +92,10 @@ class ThemeService
         return $errors;
     }
 
-    public function importFromZip(UploadedFile $file, int $userId): Theme
+    public function importFromZip(UploadedFile $file, int $userId, string $strategy = 'fail'): Theme
     {
+        $strategy = in_array($strategy, ['fail', 'rename', 'overwrite'], true) ? $strategy : 'fail';
+
         $errors = $this->validatePackage($file->getPathname());
 
         if (! empty($errors)) {
@@ -113,24 +122,38 @@ class ThemeService
             }
         }
 
-        $themeJson = json_decode($themeJsonRaw, true) ?? [];
-        $themeName = $themeJson['name'] ?? pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
-        $themeSlug = $this->generateSlug($themeJson['slug'] ?? $themeName);
-        $themePath = public_path('themes/' . $themeSlug);
+        $themeJson = $themeJsonRaw ? (json_decode($themeJsonRaw, true) ?? []) : [];
+        $fallbackName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
+        $themeName = $themeJson['name'] ?? Str::title(str_replace(['-', '_'], ' ', $fallbackName));
+        $baseSlug = $this->generateSlug($themeJson['slug'] ?? $fallbackName ?? $themeName);
 
-        if (is_dir($themePath)) {
+        try {
+            $themeSlug = $this->resolveImportSlug($baseSlug, $strategy);
+        } catch (ValidationException $e) {
             $zip->close();
             ThemeImport::create([
                 'filename' => $file->getClientOriginalName(),
                 'format' => 'zip',
                 'status' => 'failed',
-                'validation_errors' => ['A theme with this slug already exists.'],
+                'validation_errors' => collect($e->errors())->flatten()->all(),
                 'imported_by' => $userId,
             ]);
-            throw ValidationException::withMessages(['theme_zip' => 'A theme with this name already exists.']);
+            throw $e;
         }
 
-        mkdir($themePath, 0755, true);
+        $themePath = public_path('themes/' . $themeSlug);
+        $existingTheme = Theme::where('slug', $themeSlug)->first();
+
+        if ($strategy === 'overwrite' && (is_dir($themePath) || $existingTheme)) {
+            if (is_dir($themePath)) {
+                $this->deleteDirectory($themePath);
+            }
+        }
+
+        if (! is_dir($themePath)) {
+            mkdir($themePath, 0755, true);
+        }
+
         $this->safeExtract($zip, $themePath);
         $zip->close();
 
@@ -143,22 +166,34 @@ class ThemeService
         }
 
         $themeJson = $this->readThemeJson($themePath);
-
-        $theme = Theme::create([
+        $contract = $this->themeNormalizer->resolveFromZip($themePath, [
             'name' => $themeJson['name'] ?? $themeName,
-            'slug' => $themeSlug,
             'version' => $themeJson['version'] ?? '1.0.0',
-            'author' => $themeJson['author'] ?? 'Unknown',
-            'description' => $themeJson['description'] ?? '',
-            'screenshot' => 'themes/' . $themeSlug . '/' . ($themeJson['screenshot'] ?? 'screenshot.png'),
-            'settings' => $themeJson['settings'] ?? [],
-            'published_config' => $themeJson['settings'] ?? [],
-            'is_active' => false,
-            'is_builtin' => false,
             'source_type' => 'imported',
-            'status' => 'published',
-            'theme_path' => 'themes/' . $themeSlug,
         ]);
+        $legacySettings = array_replace_recursive(
+            $this->themeNormalizer->legacySettingsFromContract($contract),
+            $themeJson['settings'] ?? []
+        );
+
+
+        $theme = Theme::updateOrCreate(
+            ['slug' => $themeSlug],
+            [
+                'name' => $themeJson['name'] ?? $themeName,
+                'version' => $themeJson['version'] ?? '1.0.0',
+                'author' => $themeJson['author'] ?? 'Unknown',
+                'description' => $themeJson['description'] ?? '',
+                'screenshot' => 'themes/' . $themeSlug . '/' . ($themeJson['screenshot'] ?? 'screenshot.png'),
+                'settings' => $legacySettings,
+                'published_config' => $contract,
+                'is_active' => $existingTheme?->is_active ?? false,
+                'is_builtin' => false,
+                'source_type' => 'imported',
+                'status' => 'published',
+                'theme_path' => 'themes/' . $themeSlug,
+            ]
+        );
 
         $this->indexThemeAssets($theme, $themePath);
 
@@ -236,6 +271,81 @@ class ThemeService
         ];
     }
 
+    public function exportToZip(Theme $theme): string
+    {
+        $tempDir = storage_path('app/temp');
+        if (! is_dir($tempDir)) {
+            mkdir($tempDir, 0755, true);
+        }
+
+        $zipPath = $tempDir . DIRECTORY_SEPARATOR . $theme->slug . '-theme-' . uniqid('', true) . '.zip';
+        $zip = new ZipArchive();
+        if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+            throw ValidationException::withMessages(['theme' => 'Unable to create theme export archive.']);
+        }
+
+        $contract = is_array($theme->published_config) ? $theme->published_config : [];
+        $themeJson = [
+            'name' => $theme->name,
+            'slug' => $theme->slug,
+            'version' => $theme->version,
+            'author' => $theme->author,
+            'description' => $theme->description,
+            'screenshot' => basename($theme->screenshot ?? 'screenshot.png'),
+            'settings' => $theme->settings ?? [],
+        ];
+
+        foreach (['meta', 'tokens', 'layout', 'widgets', 'assets'] as $section) {
+            if (! empty($contract[$section]) && is_array($contract[$section])) {
+                $themeJson[$section] = $contract[$section];
+            }
+        }
+
+        $zip->addFromString(
+            'theme.json',
+            json_encode($themeJson, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
+        );
+
+        if ($theme->theme_path) {
+            $themeDirectory = public_path($theme->theme_path);
+            if (is_dir($themeDirectory)) {
+                $this->addDirectoryToZip($zip, $themeDirectory, '', ['theme.json']);
+            }
+        }
+
+        $zip->close();
+
+        return $zipPath;
+    }
+
+    /**
+     * Return the theme currently assigned to the public site.
+     */
+    public function getActive(): ?Theme
+    {
+        $assignment = ActiveThemeAssignment::where('scope', 'site')
+            ->where('is_active', true)
+            ->with('theme')
+            ->first();
+
+        if ($assignment?->theme) {
+            return $assignment->theme;
+        }
+
+        return Theme::where('is_active', true)
+            ->where('status', 'published')
+            ->first();
+    }
+
+    public function resolveConfig(Theme $theme, bool $useDraft = false): array
+    {
+        $raw = $useDraft
+            ? ($theme->draft_config ?? $theme->published_config ?? $theme->settings ?? [])
+            : ($theme->published_config ?: $theme->settings ?: []);
+
+        return $this->themeNormalizer->resolveWithParent($theme, is_array($raw) ? $raw : []);
+    }
+
     public function activateTheme(Theme $theme, int $userId): void
     {
         DB::transaction(function () use ($theme, $userId) {
@@ -284,41 +394,49 @@ class ThemeService
 
     public function saveDraft(Theme $theme, array $config): Theme
     {
-        $theme->draft_config = $config;
+        $existing = $theme->draft_config ?? $theme->published_config ?? $theme->settings ?? [];
+        $merged = array_replace_recursive(is_array($existing) ? $existing : [], $config);
+
+        $theme->draft_config = $merged;
         $theme->status = 'draft';
         $theme->updated_by = auth()->id();
 
+        $legacySettings = $this->themeNormalizer->legacySettingsFromContract($merged);
         if (isset($config['settings'])) {
-            $settings = $theme->settings ?? [];
-            $theme->settings = array_merge($settings, $config['settings']);
+            $legacySettings = array_replace_recursive($legacySettings, $config['settings']);
         }
-
         if (isset($config['components'])) {
-            $settings = $theme->settings ?? [];
-            $settings['components'] = $config['components'];
-            $theme->settings = $settings;
+            $legacySettings['components'] = $config['components'];
         }
-
         if (isset($config['globalStyles'])) {
-            $settings = $theme->settings ?? [];
-            $settings['globalStyles'] = $config['globalStyles'];
-            $theme->settings = $settings;
+            $legacySettings['globalStyles'] = $config['globalStyles'];
         }
 
+        $theme->settings = array_replace_recursive($theme->settings ?? [], $legacySettings);
         $theme->save();
 
-        return $theme;
+        return $theme->fresh();
     }
-
     public function publishDraft(Theme $theme, int $userId): Theme
     {
-        $config = $theme->draft_config ?? $theme->settings ?? [];
+        $config = $theme->draft_config ?? $theme->published_config ?? $theme->settings ?? [];
+        $config = is_array($config) ? $config : [];
 
         $version = $this->createVersionSnapshot($theme, 'Published', $userId);
         $version->update(['status' => 'published', 'content' => $config]);
 
         $theme->published_config = $config;
-        $theme->settings = array_merge($theme->settings ?? [], is_array($config) ? $config : []);
+        $legacySettings = $this->themeNormalizer->legacySettingsFromContract($config);
+        if (isset($config['settings']) && is_array($config['settings'])) {
+            $legacySettings = array_replace_recursive($legacySettings, $config['settings']);
+        }
+        if (isset($config['components'])) {
+            $legacySettings['components'] = $config['components'];
+        }
+        if (isset($config['globalStyles'])) {
+            $legacySettings['globalStyles'] = $config['globalStyles'];
+        }
+        $theme->settings = array_replace_recursive($theme->settings ?? [], $legacySettings);
         $theme->status = 'published';
         $theme->published_version_id = $version->id;
         $theme->last_published_at = now();
@@ -329,14 +447,14 @@ class ThemeService
 
         return $theme->fresh();
     }
-
     public function restoreVersion(ThemeVersion $version, int $userId): Theme
     {
         $theme = $version->theme;
-        $content = $version->content ?? [];
+        $content = is_array($version->content) ? $version->content : [];
+        $contract = $this->themeNormalizer->resolveFromVersionContent($content, $theme);
 
-        $theme->settings = $content['settings'] ?? $content;
-        $theme->draft_config = $content;
+        $theme->settings = $this->themeNormalizer->legacySettingsFromContract($contract);
+        $theme->draft_config = $contract;
         $theme->updated_by = $userId;
         $theme->save();
 
@@ -432,6 +550,16 @@ class ThemeService
         return $installed;
     }
 
+    private function maxZipSizeBytes(): int
+    {
+        return (int) config('themes.upload_max_kb', 102400) * 1024;
+    }
+
+    private function maxZipSizeMb(): int
+    {
+        return (int) ceil($this->maxZipSizeBytes() / 1048576);
+    }
+
     private function registerThemeFromFolder(string $slug, string $sourceType, bool $isBuiltin): ?Theme
     {
         $folder = public_path('themes/' . $slug);
@@ -443,6 +571,16 @@ class ThemeService
 
         $json = json_decode(file_get_contents($jsonPath), true) ?? [];
 
+        $contract = $this->themeNormalizer->resolveFromZip($folder, [
+            'name' => $json['name'] ?? $slug,
+            'version' => $json['version'] ?? '1.0.0',
+            'source_type' => $sourceType,
+        ]);
+        $legacySettings = array_replace_recursive(
+            $this->themeNormalizer->legacySettingsFromContract($contract),
+            $json['settings'] ?? []
+        );
+
         return Theme::updateOrCreate(
             ['slug' => $slug],
             [
@@ -451,8 +589,8 @@ class ThemeService
                 'author' => $json['author'] ?? 'Unknown',
                 'description' => $json['description'] ?? '',
                 'screenshot' => 'themes/' . $slug . '/' . ($json['screenshot'] ?? 'screenshot.png'),
-                'settings' => $json['settings'] ?? [],
-                'published_config' => $json['settings'] ?? [],
+                'settings' => $legacySettings,
+                'published_config' => $contract,
                 'theme_path' => 'themes/' . $slug,
                 'is_builtin' => $isBuiltin,
                 'source_type' => $sourceType,
@@ -620,7 +758,7 @@ class ThemeService
 
         foreach ($allFiles as $file) {
             $filename = basename($file, '.html');
-            if (in_array($filename, ['index', 'home'])) {
+            if (in_array($filename, ['index', 'home']) || $this->isDocumentationFile($file)) {
                 continue;
             }
             $content = file_get_contents($file);
@@ -654,6 +792,9 @@ class ThemeService
     private function findFile(array $files, array $names): ?string
     {
         foreach ($files as $file) {
+            if ($this->isDocumentationFile($file)) {
+                continue;
+            }
             $basename = strtolower(basename($file, '.html'));
             foreach ($names as $name) {
                 if ($basename === strtolower($name)) {
@@ -663,6 +804,11 @@ class ThemeService
         }
 
         return $files[0] ?? null;
+    }
+
+    private function isDocumentationFile(string $file): bool
+    {
+        return str_contains(strtolower(str_replace('\\\\', '/', $file)), '/documentation/');
     }
 
     private function extractHeader(string $html): string
@@ -781,6 +927,38 @@ class ThemeService
         return $slug ?: 'theme-' . uniqid();
     }
 
+    private function slugConflictExists(string $slug): bool
+    {
+        return is_dir(public_path('themes/' . $slug))
+            || Theme::where('slug', $slug)->exists();
+    }
+
+    private function resolveImportSlug(string $baseSlug, string $strategy): string
+    {
+        if ($strategy === 'rename') {
+            $slug = $baseSlug;
+            $suffix = 2;
+            while ($this->slugConflictExists($slug)) {
+                $slug = $baseSlug . '-' . $suffix;
+                $suffix++;
+            }
+
+            return $slug;
+        }
+
+        if ($this->slugConflictExists($baseSlug)) {
+            if ($strategy === 'overwrite') {
+                return $baseSlug;
+            }
+
+            throw ValidationException::withMessages([
+                'theme_zip' => 'A theme with this slug already exists. Choose rename or overwrite to continue.',
+            ]);
+        }
+
+        return $baseSlug;
+    }
+
     private function deleteDirectory(string $dir): void
     {
         if (! is_dir($dir)) {
@@ -794,4 +972,28 @@ class ThemeService
 
         rmdir($dir);
     }
+
+    private function addDirectoryToZip(ZipArchive $zip, string $directory, string $zipPrefix, array $exclude = []): void
+    {
+        $directory = rtrim(str_replace('\\', '/', $directory), '/');
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($directory, \RecursiveDirectoryIterator::SKIP_DOTS)
+        );
+
+        foreach ($iterator as $file) {
+            if (! $file->isFile()) {
+                continue;
+            }
+
+            $relative = ltrim(str_replace('\\', '/', substr($file->getPathname(), strlen($directory))), '/');
+            if (in_array($relative, $exclude, true)) {
+                continue;
+            }
+
+            $zipPath = $zipPrefix !== '' ? $zipPrefix . '/' . $relative : $relative;
+            $zip->addFile($file->getPathname(), $zipPath);
+        }
+    }
 }
+
+

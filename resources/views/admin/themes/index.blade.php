@@ -7,7 +7,7 @@
     <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
             <h1 class="text-2xl font-bold text-gray-900">Themes</h1>
-            <p class="text-sm text-gray-500 mt-1">WordPress-style theme management — install, customize, and publish</p>
+            <p class="text-sm text-gray-500 mt-1">WordPress-style theme management - install, customize, and publish</p>
         </div>
         <div class="flex gap-2">
             <button @click="importModal = true" class="bg-white border border-gray-300 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-50 text-sm font-medium">
@@ -85,7 +85,7 @@
             <button @click="tab = 'imported'" :class="tab === 'imported' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700'" class="pb-3 border-b-2 text-sm font-medium">
                 Imported Themes <span class="ml-1 text-xs bg-gray-100 px-2 py-0.5 rounded-full">{{ $imported->count() }}</span>
             </button>
-            <button @click="tab = 'versions'; loadVersions({{ $active?->id ?? 'null' }})" :class="tab === 'versions' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700'" class="pb-3 border-b-2 text-sm font-medium">
+            <button @click="tab = 'versions'; if (versionThemeId) loadVersions(versionThemeId)" :class="tab === 'versions' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:text-gray-700'" class="pb-3 border-b-2 text-sm font-medium">
                 Version History
             </button>
         </nav>
@@ -112,13 +112,31 @@
 
     {{-- Version History Tab --}}
     <div x-show="tab === 'versions'" x-cloak>
-        <template x-if="!versions.length">
+        <div class="mb-4 flex flex-wrap items-end gap-3">
+            <label class="block">
+                <span class="mb-1 block text-xs font-medium text-gray-600">Theme</span>
+                <select x-model="versionThemeId" @change="loadVersions(versionThemeId)" class="rounded-lg border border-gray-300 px-3 py-2 text-sm min-w-[220px]">
+                    <option value="">Select a theme...</option>
+                    @foreach($themes as $themeOption)
+                        <option value="{{ $themeOption->id }}">{{ $themeOption->name }}</option>
+                    @endforeach
+                </select>
+            </label>
+        </div>
+        <template x-if="!versionThemeId">
             <div class="text-center py-12 text-gray-500">
-                <p x-show="!loadingVersions">Select the active theme or publish a theme to see version history.</p>
-                <p x-show="loadingVersions"><i class="fas fa-spinner fa-spin mr-2"></i> Loading versions...</p>
+                <p>Select a theme to view its version history.</p>
             </div>
         </template>
-        <div class="space-y-3" x-show="versions.length">
+        <template x-if="versionThemeId && !loadingVersions && !versions.length">
+            <div class="text-center py-12 text-gray-500">
+                <p>No versions yet. Publish a theme to create version snapshots.</p>
+            </div>
+        </template>
+        <div x-show="loadingVersions" class="text-center py-12 text-gray-500">
+            <p><i class="fas fa-spinner fa-spin mr-2"></i> Loading versions...</p>
+        </div>
+        <div class="space-y-3" x-show="versions.length && !loadingVersions">
             <template x-for="v in versions" :key="v.id">
                 <div class="flex items-center justify-between bg-white border border-gray-200 rounded-lg p-4">
                     <div>
@@ -129,6 +147,12 @@
                         <p class="text-sm text-gray-500 mt-1" x-text="v.change_note || 'No note'"></p>
                         <p class="text-xs text-gray-400 mt-1" x-text="new Date(v.created_at).toLocaleString()"></p>
                     </div>
+                    <form method="POST" :action="`/admin/themes/${versionThemeId}/versions/${v.id}/restore`" @submit="if (!confirm('Restore this version? It will be published immediately.')) $event.preventDefault()">
+                        @csrf
+                        <button type="submit" class="px-3 py-2 border border-indigo-300 text-indigo-700 rounded-lg text-sm hover:bg-indigo-50">
+                            <i class="fas fa-undo mr-1"></i> Restore
+                        </button>
+                    </form>
                 </div>
             </template>
         </div>
@@ -150,9 +174,17 @@
                     <label for="modalThemeFile" class="cursor-pointer">
                         <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2 block"></i>
                         <p class="text-gray-600">Drop a theme ZIP here or click to browse</p>
-                        <p class="text-xs text-gray-400 mt-1">Max 50MB — must include theme.json</p>
+                        <p class="text-xs text-gray-400 mt-1">Max {{ config('themes.upload_max_mb', 100) }}MB - must include theme.json</p>
                         <p x-show="file" class="mt-2 text-sm text-blue-600 font-medium" x-text="file?.name"></p>
                     </label>
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">If slug already exists</label>
+                    <select name="import_strategy" class="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm">
+                        <option value="fail">Cancel import (default)</option>
+                        <option value="rename">Install with renamed slug</option>
+                        <option value="overwrite">Overwrite existing theme</option>
+                    </select>
                 </div>
                 <ul class="text-xs text-gray-500 space-y-1 mb-4 ml-4 list-disc">
                     <li>HTML / Bootstrap / Tailwind themes supported</li>
@@ -176,6 +208,7 @@ document.addEventListener('alpine:init', () => {
         file: null,
         loading: false,
         loadingVersions: false,
+        versionThemeId: {{ $active?->id ?? 'null' }},
         versions: [],
         async activateTheme(id) {
             if (!confirm('Activate this theme? It will be published on your site immediately.')) return;
@@ -209,12 +242,7 @@ document.addEventListener('alpine:init', () => {
             this.loadingVersions = false;
         },
         async exportTheme(id) {
-            const res = await fetch(`/admin/themes/${id}/export`);
-            const data = await res.json();
-            const a = document.createElement('a');
-            a.href = 'data:application/json,' + encodeURIComponent(JSON.stringify(data, null, 2));
-            a.download = 'theme-export.json';
-            a.click();
+            window.location.href = `/admin/themes/${id}/export`;
         },
         handleDrop(e) {
             this.dragOver = false;

@@ -1,0 +1,74 @@
+﻿/* Global theme variable defaults. Public layouts override these from the active ThemeContract. */
+
+:root {
+    --theme-color-primary: #6366f1;
+    --theme-color-secondary: #8b5cf6;
+    --theme-color-accent: #f59e0b;
+    --theme-color-bg: #ffffff;
+    --theme-color-surface: #f8fafc;
+    --theme-color-text: #1e293b;
+    --theme-color-text-muted: #64748b;
+    --theme-color-border: #e2e8f0;
+    --theme-font-heading: Inter, sans-serif;
+    --theme-font-body: Inter, sans-serif;
+    --theme-font-size-base: 16px;
+    --theme-border-radius: 8px;
+    --theme-border-radius-lg: 16px;
+    --theme-spacing-unit: 1rem;
+    --theme-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    --theme-hero-bg: #6366f1;
+    --theme-hero-text: #ffffff;
+    --theme-card-radius: 12px;
+    --theme-button-radius: 8px;
+}
+
+.cms-widget,
+[data-widget],
+.builder-widget {
+    color: var(--theme-color-text, #1e293b);
+    font-family: var(--theme-font-body, Inter, sans-serif);
+}
+
+.cms-widget h1,
+.cms-widget h2,
+.cms-widget h3,
+.cms-widget h4,
+.cms-widget h5,
+.cms-widget h6,
+[data-widget] h1,
+[data-widget] h2,
+[data-widget] h3,
+[data-widget] h4,
+[data-widget] h5,
+[data-widget] h6,
+.builder-widget h1,
+.builder-widget h2,
+.builder-widget h3,
+.builder-widget h4,
+.builder-widget h5,
+.builder-widget h6 {
+    color: var(--theme-color-text, #1e293b);
+    font-family: var(--theme-font-heading, Inter, sans-serif);
+}
+
+.theme-button,
+.btn-primary,
+.cms-widget .button,
+[data-widget] .button {
+    background: var(--theme-color-primary, #6366f1);
+    border-radius: var(--theme-button-radius, 8px);
+    color: #ffffff;
+}
+
+.theme-card,
+.cms-widget .card,
+[data-widget] .card {
+    background: var(--theme-color-surface, #ffffff);
+    border-color: var(--theme-color-border, #e2e8f0);
+    border-radius: var(--theme-card-radius, 12px);
+    box-shadow: var(--theme-shadow, 0 1px 3px rgba(0,0,0,0.1));
+}
+
+.theme-muted {
+    color: var(--theme-color-text-muted, #64748b);
+}
